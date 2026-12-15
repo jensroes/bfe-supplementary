@@ -29,6 +29,9 @@
        h6 {font-size: 12px;}
        code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
        pre:not([class]) { background-color: white }</style>
+<script src="supplementary-model-checks_files/jqueryui-1.13.2/jquery-ui.min.js"></script>
+<link href="supplementary-model-checks_files/tocify-1.9.1/jquery.tocify.css" rel="stylesheet" />
+<script src="supplementary-model-checks_files/tocify-1.9.1/jquery.tocify.js"></script>
 <script src="supplementary-model-checks_files/navigation-1.1/tabsets.js"></script>
 <link href="supplementary-model-checks_files/highlightjs-9.12.0/default.css" rel="stylesheet" />
 <script src="supplementary-model-checks_files/highlightjs-9.12.0/highlight.js"></script>
@@ -145,6 +148,69 @@ pre code {
 
 
 
+<style type="text/css">
+
+#TOC {
+  margin: 25px 0px 20px 0px;
+}
+@media (max-width: 768px) {
+#TOC {
+  position: relative;
+  width: 100%;
+}
+}
+
+@media print {
+.toc-content {
+  /* see https://github.com/w3c/csswg-drafts/issues/4434 */
+  float: right;
+}
+}
+
+.toc-content {
+  padding-left: 30px;
+  padding-right: 40px;
+}
+
+div.main-container {
+  max-width: 1200px;
+}
+
+div.tocify {
+  width: 20%;
+  max-width: 260px;
+  max-height: 85%;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  div.tocify {
+    width: 25%;
+  }
+}
+
+@media (max-width: 767px) {
+  div.tocify {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.tocify ul, .tocify li {
+  line-height: 20px;
+}
+
+.tocify-subheader .tocify-item {
+  font-size: 0.90em;
+}
+
+.tocify .list-group-item {
+  border-radius: 0px;
+}
+
+
+</style>
+
+
 
 </head>
 
@@ -152,6 +218,16 @@ pre code {
 
 
 <div class="container-fluid main-container">
+
+
+<!-- setup 3col/9col grid for toc_float and main content  -->
+<div class="row">
+<div class="col-xs-12 col-sm-4 col-md-3">
+<div id="TOC" class="tocify">
+</div>
+</div>
+
+<div class="toc-content col-xs-12 col-sm-8 col-md-9">
 
 
 
@@ -165,171 +241,6 @@ and posterior model checks</h1>
 
 </div>
 
-<div id="TOC">
-<ul>
-<li><a href="#analysis-details" id="toc-analysis-details">Analysis
-Details</a>
-<ul>
-<li><a href="#speech-production" id="toc-speech-production">Speech
-Production</a>
-<ul>
-<li><a href="#acoustic-processing-and-eligibility"
-id="toc-acoustic-processing-and-eligibility">Acoustic processing and
-eligibility</a></li>
-<li><a href="#selected-models" id="toc-selected-models">Selected
-models</a></li>
-<li><a href="#timing-sensitivity-checks"
-id="toc-timing-sensitivity-checks">Timing sensitivity checks</a></li>
-<li><a href="#sensitivity-model-diagnostics-and-traces"
-id="toc-sensitivity-model-diagnostics-and-traces">Sensitivity-model
-diagnostics and traces</a></li>
-</ul></li>
-<li><a href="#typing" id="toc-typing">Typing</a>
-<ul>
-<li><a href="#keystroke-processing-and-eligibility"
-id="toc-keystroke-processing-and-eligibility">Keystroke processing and
-eligibility</a></li>
-<li><a href="#selected-joint-model"
-id="toc-selected-joint-model">Selected joint model</a></li>
-<li><a href="#typing-onset" id="toc-typing-onset">Typing onset</a></li>
-<li><a href="#typing-onset-diagnostics-and-traces"
-id="toc-typing-onset-diagnostics-and-traces">Typing-onset diagnostics
-and traces</a></li>
-<li><a href="#joint-model-checks"
-id="toc-joint-model-checks">Joint-model checks</a></li>
-</ul></li>
-<li><a href="#pooled-recognition" id="toc-pooled-recognition">Pooled
-Recognition</a>
-<ul>
-<li><a href="#model-structures" id="toc-model-structures">Model
-structures</a></li>
-<li><a href="#priors-and-sampling" id="toc-priors-and-sampling">Priors
-and sampling</a></li>
-<li><a href="#pooled-and-experiment-specific-estimates"
-id="toc-pooled-and-experiment-specific-estimates">Pooled and
-experiment-specific estimates</a></li>
-</ul></li>
-<li><a href="#sampling-and-posterior-summaries"
-id="toc-sampling-and-posterior-summaries">Sampling and Posterior
-Summaries</a></li>
-</ul></li>
-<li><a href="#experiment-1-speech-perception"
-id="toc-experiment-1-speech-perception">Experiment 1: Speech
-perception</a>
-<ul>
-<li><a href="#convergence-summary"
-id="toc-convergence-summary">Convergence Summary</a></li>
-<li><a href="#parameter-diagnostics"
-id="toc-parameter-diagnostics">Parameter Diagnostics</a></li>
-<li><a href="#location-interactions"
-id="toc-location-interactions">Location Interactions</a></li>
-<li><a href="#model-checks" id="toc-model-checks">Model Checks</a>
-<ul>
-<li><a href="#recall-accuracy" id="toc-recall-accuracy">Recall
-accuracy</a></li>
-</ul></li>
-</ul></li>
-<li><a href="#experiment-2-reading"
-id="toc-experiment-2-reading">Experiment 2: Reading</a>
-<ul>
-<li><a href="#reading-duration-models"
-id="toc-reading-duration-models">Reading duration models</a></li>
-<li><a href="#convergence-summary-1"
-id="toc-convergence-summary-1">Convergence Summary</a></li>
-<li><a href="#parameter-diagnostics-1"
-id="toc-parameter-diagnostics-1">Parameter Diagnostics</a></li>
-<li><a href="#location-interactions-1"
-id="toc-location-interactions-1">Location Interactions</a></li>
-<li><a href="#model-checks-1" id="toc-model-checks-1">Model Checks</a>
-<ul>
-<li><a href="#first-fixation-duration"
-id="toc-first-fixation-duration">First fixation duration</a></li>
-<li><a href="#first-pass-reading-time"
-id="toc-first-pass-reading-time">First-pass reading time</a></li>
-<li><a href="#re-reading-probability"
-id="toc-re-reading-probability">Re-reading probability</a></li>
-<li><a href="#re-reading-time" id="toc-re-reading-time">Re-reading
-time</a></li>
-<li><a href="#total-fixation-time" id="toc-total-fixation-time">Total
-fixation time</a></li>
-<li><a href="#recognition-accuracy"
-id="toc-recognition-accuracy">Recognition accuracy</a></li>
-<li><a href="#recognition-reaction-time"
-id="toc-recognition-reaction-time">Recognition reaction time</a></li>
-</ul></li>
-</ul></li>
-<li><a href="#experiment-3-speech-production"
-id="toc-experiment-3-speech-production">Experiment 3: Speech
-production</a>
-<ul>
-<li><a href="#convergence-summary-2"
-id="toc-convergence-summary-2">Convergence Summary</a></li>
-<li><a href="#parameter-diagnostics-2"
-id="toc-parameter-diagnostics-2">Parameter Diagnostics</a></li>
-<li><a href="#location-interactions-2"
-id="toc-location-interactions-2">Location Interactions</a></li>
-<li><a href="#model-checks-2" id="toc-model-checks-2">Model Checks</a>
-<ul>
-<li><a href="#central-four-recall-accuracy"
-id="toc-central-four-recall-accuracy">Central-four recall
-accuracy</a></li>
-<li><a href="#ordered-bigram-recall-accuracy"
-id="toc-ordered-bigram-recall-accuracy">Ordered bigram recall
-accuracy</a></li>
-<li><a href="#recall-accuracy-by-location"
-id="toc-recall-accuracy-by-location">Recall accuracy by
-location</a></li>
-<li><a href="#recognition-accuracy-1"
-id="toc-recognition-accuracy-1">Recognition accuracy</a></li>
-<li><a href="#recognition-reaction-time-1"
-id="toc-recognition-reaction-time-1">Recognition reaction time</a></li>
-<li><a href="#speech-onset" id="toc-speech-onset">Speech onset</a></li>
-<li><a href="#speech-duration" id="toc-speech-duration">Speech
-duration</a></li>
-</ul></li>
-</ul></li>
-<li><a href="#experiment-4-typing"
-id="toc-experiment-4-typing">Experiment 4: Typing</a>
-<ul>
-<li><a href="#convergence-summary-3"
-id="toc-convergence-summary-3">Convergence Summary</a></li>
-<li><a href="#parameter-diagnostics-3"
-id="toc-parameter-diagnostics-3">Parameter Diagnostics</a></li>
-<li><a href="#location-interactions-3"
-id="toc-location-interactions-3">Location Interactions</a></li>
-<li><a href="#model-checks-3" id="toc-model-checks-3">Model Checks</a>
-<ul>
-<li><a href="#central-four-recall-accuracy-1"
-id="toc-central-four-recall-accuracy-1">Central-four recall
-accuracy</a></li>
-<li><a href="#ordered-bigram-recall-accuracy-1"
-id="toc-ordered-bigram-recall-accuracy-1">Ordered bigram recall
-accuracy</a></li>
-<li><a href="#word-recall-accuracy" id="toc-word-recall-accuracy">Word
-recall accuracy</a></li>
-<li><a href="#correction-free-typing-ikis"
-id="toc-correction-free-typing-ikis">Correction-free typing
-IKIs</a></li>
-<li><a href="#recognition-accuracy-2"
-id="toc-recognition-accuracy-2">Recognition accuracy</a></li>
-<li><a href="#recognition-reaction-time-2"
-id="toc-recognition-reaction-time-2">Recognition reaction time</a></li>
-</ul></li>
-</ul></li>
-<li><a href="#pooled-recognition-1" id="toc-pooled-recognition-1">Pooled
-recognition</a>
-<ul>
-<li><a href="#convergence-summary-4"
-id="toc-convergence-summary-4">Convergence Summary</a></li>
-<li><a href="#parameter-diagnostics-4"
-id="toc-parameter-diagnostics-4">Parameter Diagnostics</a></li>
-<li><a href="#location-interactions-4"
-id="toc-location-interactions-4">Location Interactions</a></li>
-<li><a href="#model-checks-4" id="toc-model-checks-4">Model
-Checks</a></li>
-</ul></li>
-</ul>
-</div>
 
 <p>This supplement provides detailed timing-analysis specifications,
 followed by convergence summaries, parameter diagnostics, trace plots,
@@ -347,12 +258,10 @@ appear under Experiment 2.</p>
 responses; surrounding-word errors or omissions were allowed. Recordings
 were decoded to mono audio at 16 kHz. Speech activity was detected using
 <a href="https://github.com/snakers4/silero-vad/tree/v6.0">Silero VAD
-version 6.0</a>, commit
-<code>fba061dc5559f696e62171e9a0741782b0fdc23c</code>. Detection used
-512-sample frames (32 ms), a speech-probability threshold of .50, a .15
-hysteresis margin, minimum speech and silence durations of 100 ms, and
-30-ms boundary padding. Boundary stability was also examined at
-thresholds of .35 and .65.</p>
+version 6.0</a>. Detection used 512-sample frames (32 ms), a
+speech-probability threshold of .50, a .15 hysteresis margin, minimum
+speech and silence durations of 100 ms, and 30-ms boundary padding.
+Boundary stability was also examined at thresholds of .35 and .65.</p>
 <p>The first detected speech onset was added to the recording-start
 latency logged relative to the recall-response screen. Utterance
 duration was the first-to-last detected speech span, including internal
@@ -7806,6 +7715,8 @@ class="section level1 unnumbered unlisted">
 
 
 
+</div>
+</div>
 
 </div>
 
@@ -7838,6 +7749,35 @@ $(document).ready(function () {
 
 <!-- code folding -->
 
+<script>
+$(document).ready(function ()  {
+
+    // temporarily add toc-ignore selector to headers for the consistency with Pandoc
+    $('.unlisted.unnumbered').addClass('toc-ignore')
+
+    // move toc-ignore selectors from section div to header
+    $('div.section.toc-ignore')
+        .removeClass('toc-ignore')
+        .children('h1,h2,h3,h4,h5').addClass('toc-ignore');
+
+    // establish options
+    var options = {
+      selectors: "h1,h2,h3",
+      theme: "bootstrap3",
+      context: '.toc-content',
+      hashGenerator: function (text) {
+        return text.replace(/[.\\/?&!#<>]/g, '').replace(/\s/g, '_');
+      },
+      ignoreSelector: ".toc-ignore",
+      scrollTo: 0
+    };
+    options.showAndHide = true;
+    options.smoothScroll = true;
+
+    // tocify
+    var toc = $("#TOC").tocify(options).data("toc-tocify");
+});
+</script>
 
 <!-- dynamically load mathjax for compatibility with self-contained -->
 <script>
