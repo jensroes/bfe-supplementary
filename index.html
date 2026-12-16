@@ -252,6 +252,113 @@ appear under Experiment 2.</p>
 <h1 class="tabset">Analysis Details</h1>
 <div id="speech-production" class="section level2">
 <h2>Speech Production</h2>
+<div id="recall-scoring-and-shared-trial-effects"
+class="section level3">
+<h3>Recall scoring and shared trial effects</h3>
+<p>Speech recall included 1,714 scored trials from 36 participants.
+Fourteen trials with unusable audio were excluded (0.8% of 1,728
+expected trials); recorded trials with no words recalled were scored as
+incorrect. The word-level Bernoulli-logit model estimated
+familiarity-by-location cells and correlated participant condition
+effects, with stimulus and individual-trial intercepts:</p>
+<pre class="r"><code>bf(acc ~ 0 + condition + (condition | id) +
+     (1 | stim_id) + (1 | trial_id), family = bernoulli(link = &quot;logit&quot;))</code></pre>
+<p>Each trial intercept was shared by six word scores from one
+participant/stimulus presentation. All six recorded positions entered
+the model; the main figures focus on F1-T1-T2-F2. Population
+coefficients had Student-t(7, 1, .5) priors, varying-effect SDs
+half-Student-t(3, 0, 2.5) priors and participant correlations an LKJ(4)
+prior. Three chains used 10,000 iterations each, including 5,000 warm-up
+iterations, seed 365, target acceptance .99 and maximum tree depth 16.
+The separate ordered-bigram and central-four models each used one binary
+observation per trial, without an additional trial intercept.</p>
+</div>
+<div id="trial-level-recall-predictive-checks" class="section level3">
+<h3>Trial-level recall predictive checks</h3>
+<p>Checks examined the counts of trials with no correct words or all six
+words correct, and the SD of the number correct per trial. These
+six-word counts concern individual-word accuracy, without the separate
+ordered-sequence criterion. There were 5,000 posterior replications in
+each mode: conditional predictions retained estimated trial effects,
+whereas new-trial predictions drew fresh trial effects from their fitted
+distribution while retaining participant and stimulus effects. Both
+modes covered the observed statistics in their central 95% predictive
+intervals; the observed zero-recall count remained above the predicted
+mean. Cell means in the manuscript set varying effects to zero and do
+not integrate over trial variation.</p>
+<table>
+<caption>Observed and replicated speech-recall trial
+statistics.</caption>
+<colgroup>
+<col width="17%" />
+<col width="29%" />
+<col width="13%" />
+<col width="14%" />
+<col width="11%" />
+<col width="11%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Mode</th>
+<th align="left">Statistic</th>
+<th align="right">Observed</th>
+<th align="right">Predicted</th>
+<th align="right">2.5%</th>
+<th align="right">97.5%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">conditional</td>
+<td align="left">zero_words_recalled</td>
+<td align="right">21.000</td>
+<td align="right">14.180</td>
+<td align="right">7.000</td>
+<td align="right">22.000</td>
+</tr>
+<tr class="even">
+<td align="left">conditional</td>
+<td align="left">all_words_recalled</td>
+<td align="right">520.000</td>
+<td align="right">513.262</td>
+<td align="right">474.000</td>
+<td align="right">553.025</td>
+</tr>
+<tr class="odd">
+<td align="left">conditional</td>
+<td align="left">trial_score_sd</td>
+<td align="right">1.367</td>
+<td align="right">1.374</td>
+<td align="right">1.322</td>
+<td align="right">1.424</td>
+</tr>
+<tr class="even">
+<td align="left">new_trial</td>
+<td align="left">zero_words_recalled</td>
+<td align="right">21.000</td>
+<td align="right">14.745</td>
+<td align="right">7.000</td>
+<td align="right">24.000</td>
+</tr>
+<tr class="odd">
+<td align="left">new_trial</td>
+<td align="left">all_words_recalled</td>
+<td align="right">520.000</td>
+<td align="right">513.341</td>
+<td align="right">470.000</td>
+<td align="right">557.000</td>
+</tr>
+<tr class="even">
+<td align="left">new_trial</td>
+<td align="left">trial_score_sd</td>
+<td align="right">1.367</td>
+<td align="right">1.375</td>
+<td align="right">1.317</td>
+<td align="right">1.435</td>
+</tr>
+</tbody>
+</table>
+</div>
 <div id="acoustic-processing-and-eligibility" class="section level3">
 <h3>Acoustic processing and eligibility</h3>
 <p>The timing sample comprised correct, consecutive central-four
@@ -265,8 +372,8 @@ Boundary stability was also examined at thresholds of .35 and .65.</p>
 <p>The first detected speech onset was added to the recording-start
 latency logged relative to the recall-response screen. Utterance
 duration was the first-to-last detected speech span, including internal
-pauses. Eleven of 613 candidate recordings (1.8%) had speech within 50
-ms of recording start and were excluded, leaving 602 trials from 34
+pauses. Eleven of 614 candidate recordings (1.8%) had speech within 50
+ms of recording start and were excluded, leaving 603 trials from 34
 participants. Speech detected near recording end was flagged and
 retained. Responses contained four to seven words; the models adjusted
 for word count, centred at six words.</p>
@@ -295,27 +402,27 @@ half-Student-t(3, 0, 1) prior.</p>
 <div id="timing-sensitivity-checks" class="section level3">
 <h3>Timing sensitivity checks</h3>
 <p>Requiring correct recall of all six words in speech production
-retained 461 trials from 32 participants. Familiarity effects remained
-uncertain for onset (log-component difference = 0.05, 95% PI [-0.08,
-0.18], P(neg.) = .209; expected mean difference = 39 ms, 95% PI [-61,
+retained 462 trials from 32 participants. Familiarity effects remained
+uncertain for onset (log-component difference = 0.06, 95% PI [-0.07,
+0.19], P(neg.) = .199; expected mean difference = 42 ms, 95% PI [-55,
 138]) and duration (log-time difference = 0.00, 95% PI [-0.05, 0.05],
-P(neg.) = .491; expected mean difference = 3 ms, 95% PI [-214, 224]).
+P(neg.) = .484; expected mean difference = 5 ms, 95% PI [-209, 222]).
 The onset model for this eligibility check retained constant residual
 variability.</p>
 <p>Using constant residual variability in the full speech-onset sample
 left the contrast uncertain (log-component difference = 0.05, 95% PI
-[-0.05, 0.16], P(neg.) = .164). Omitting onsets below 150 ms excluded 20
-of 602 trials (3.3%), leaving 582 trials from 34 participants; the
+[-0.05, 0.16], P(neg.) = .162). Omitting onsets below 150 ms excluded 20
+of 603 trials (3.3%), leaving 583 trials from 34 participants; the
 constant-variability model again gave an uncertain effect (log-component
-difference = 0.04, 95% PI [-0.05, 0.13], P(neg.) = .205; expected mean
-difference = 28 ms, 95% PI [-39, 96]).</p>
+difference = 0.04, 95% PI [-0.05, 0.14], P(neg.) = .175; expected mean
+difference = 31 ms, 95% PI [-36, 97]).</p>
 <p>Omitting one speech-production participant who progressed rapidly
-through the final recall trials retained 580 timing trials from 33
+through the final recall trials retained 581 timing trials from 33
 participants. Neither onset (log-component difference = 0.04, 95% PI
-[-0.05, 0.13], P(neg.) = .193; expected mean difference = 27 ms, 95% PI
-[-35, 91]) nor duration (log-time difference = 0.00, 95% PI [-0.05,
-0.06], P(neg.) = .446; expected mean difference = 15 ms, 95% PI [-216,
-241]) showed a clear familiarity effect. The onset model retained
+[-0.05, 0.14], P(neg.) = .186; expected mean difference = 28 ms, 95% PI
+[-34, 93]) nor duration (log-time difference = 0.00, 95% PI [-0.05,
+0.06], P(neg.) = .451; expected mean difference = 14 ms, 95% PI [-214,
+238]) showed a clear familiarity effect. The onset model retained
 participant-dependent residual variability. This participant remained in
 the primary analyses.</p>
 </div>
@@ -327,19 +434,15 @@ class="section level3 tabset">
 <table>
 <caption>Constant residual variability sampler diagnostics.</caption>
 <colgroup>
-<col width="15%" />
-<col width="15%" />
-<col width="9%" />
-<col width="13%" />
-<col width="13%" />
 <col width="12%" />
-<col width="13%" />
-<col width="10%" />
+<col width="18%" />
+<col width="18%" />
+<col width="17%" />
+<col width="18%" />
+<col width="14%" />
 </colgroup>
 <thead>
 <tr class="header">
-<th align="right">n_observations</th>
-<th align="right">n_participants</th>
 <th align="right">max_rhat</th>
 <th align="right">min_bulk_ess</th>
 <th align="right">min_tail_ess</th>
@@ -350,30 +453,18 @@ class="section level3 tabset">
 </thead>
 <tbody>
 <tr class="odd">
-<td align="right">602</td>
-<td align="right">34</td>
-<td align="right">1.003</td>
-<td align="right">2449.912</td>
-<td align="right">5031.356</td>
+<td align="right">1.001</td>
+<td align="right">2316.464</td>
+<td align="right">4412.517</td>
 <td align="right">0</td>
 <td align="right">0</td>
-<td align="right">0.733</td>
+<td align="right">0.738</td>
 </tr>
 </tbody>
 </table>
 <table>
 <caption>Constant residual variability posterior-predictive checks
 (milliseconds).</caption>
-<colgroup>
-<col width="11%" />
-<col width="14%" />
-<col width="5%" />
-<col width="13%" />
-<col width="13%" />
-<col width="10%" />
-<col width="11%" />
-<col width="20%" />
-</colgroup>
 <thead>
 <tr class="header">
 <th align="left">group</th>
@@ -383,299 +474,143 @@ class="section level3 tabset">
 <th align="right">estimate</th>
 <th align="right">lower</th>
 <th align="right">upper</th>
-<th align="right">p_rep_greater</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td align="left">LF</td>
+<td align="left">overall</td>
 <td align="left">mean</td>
-<td align="right">268</td>
-<td align="right">1025.4</td>
-<td align="right">1047.8</td>
-<td align="right">946.6</td>
-<td align="right">1167.2</td>
-<td align="right">0.6</td>
+<td align="right">603</td>
+<td align="right">1014.6</td>
+<td align="right">1016.7</td>
+<td align="right">951.8</td>
+<td align="right">1082.8</td>
 </tr>
 <tr class="even">
-<td align="left">LF</td>
+<td align="left">overall</td>
 <td align="left">sd</td>
-<td align="right">268</td>
-<td align="right">924.6</td>
-<td align="right">951.5</td>
-<td align="right">749.2</td>
-<td align="right">1212.6</td>
-<td align="right">0.5</td>
+<td align="right">603</td>
+<td align="right">975.3</td>
+<td align="right">891.8</td>
+<td align="right">741.3</td>
+<td align="right">1075.7</td>
 </tr>
 <tr class="odd">
-<td align="left">LF</td>
+<td align="left">overall</td>
 <td align="left">q10</td>
-<td align="right">268</td>
-<td align="right">307.1</td>
-<td align="right">293.9</td>
-<td align="right">253.2</td>
-<td align="right">336.7</td>
-<td align="right">0.3</td>
+<td align="right">603</td>
+<td align="right">345.8</td>
+<td align="right">311.5</td>
+<td align="right">282.9</td>
+<td align="right">340.8</td>
 </tr>
 <tr class="even">
-<td align="left">LF</td>
+<td align="left">overall</td>
 <td align="left">q90</td>
-<td align="right">268</td>
-<td align="right">2109.9</td>
-<td align="right">2176.6</td>
-<td align="right">1828.7</td>
-<td align="right">2582.0</td>
-<td align="right">0.6</td>
+<td align="right">603</td>
+<td align="right">1680.3</td>
+<td align="right">2033.8</td>
+<td align="right">1823.6</td>
+<td align="right">2273.7</td>
 </tr>
 <tr class="odd">
-<td align="left">LF</td>
+<td align="left">overall</td>
 <td align="left">maximum</td>
-<td align="right">268</td>
-<td align="right">6871.8</td>
-<td align="right">6744.6</td>
-<td align="right">4268.7</td>
-<td align="right">11236.1</td>
-<td align="right">0.4</td>
+<td align="right">603</td>
+<td align="right">9143.8</td>
+<td align="right">7674.2</td>
+<td align="right">4991.7</td>
+<td align="right">12881.8</td>
 </tr>
 <tr class="even">
 <td align="left">HF</td>
 <td align="left">mean</td>
 <td align="right">334</td>
 <td align="right">1008.4</td>
-<td align="right">995.4</td>
-<td align="right">914.2</td>
-<td align="right">1078.1</td>
-<td align="right">0.4</td>
+<td align="right">994.3</td>
+<td align="right">911.4</td>
+<td align="right">1087.2</td>
 </tr>
 <tr class="odd">
 <td align="left">HF</td>
 <td align="left">sd</td>
 <td align="right">334</td>
 <td align="right">1015.9</td>
-<td align="right">832.4</td>
-<td align="right">652.1</td>
-<td align="right">1082.0</td>
-<td align="right">0.1</td>
+<td align="right">832.2</td>
+<td align="right">658.4</td>
+<td align="right">1085.4</td>
 </tr>
 <tr class="even">
 <td align="left">HF</td>
 <td align="left">q10</td>
 <td align="right">334</td>
 <td align="right">382.9</td>
-<td align="right">334.6</td>
-<td align="right">293.3</td>
-<td align="right">375.5</td>
-<td align="right">0.0</td>
+<td align="right">333.1</td>
+<td align="right">295.7</td>
+<td align="right">373.2</td>
 </tr>
 <tr class="odd">
 <td align="left">HF</td>
 <td align="left">q90</td>
 <td align="right">334</td>
 <td align="right">1612.9</td>
-<td align="right">1926.8</td>
-<td align="right">1677.1</td>
-<td align="right">2200.8</td>
-<td align="right">1.0</td>
+<td align="right">1920.0</td>
+<td align="right">1670.6</td>
+<td align="right">2219.7</td>
 </tr>
 <tr class="even">
 <td align="left">HF</td>
 <td align="left">maximum</td>
 <td align="right">334</td>
 <td align="right">9143.8</td>
-<td align="right">6507.7</td>
-<td align="right">4159.1</td>
-<td align="right">10821.3</td>
-<td align="right">0.1</td>
+<td align="right">6582.8</td>
+<td align="right">4150.6</td>
+<td align="right">11721.5</td>
 </tr>
 <tr class="odd">
-<td align="left">words_4</td>
+<td align="left">LF</td>
 <td align="left">mean</td>
-<td align="right">5</td>
-<td align="right">1465.6</td>
-<td align="right">1058.4</td>
-<td align="right">580.5</td>
-<td align="right">1899.6</td>
-<td align="right">0.1</td>
+<td align="right">269</td>
+<td align="right">1022.3</td>
+<td align="right">1044.6</td>
+<td align="right">947.5</td>
+<td align="right">1153.0</td>
 </tr>
 <tr class="even">
-<td align="left">words_4</td>
+<td align="left">LF</td>
 <td align="left">sd</td>
-<td align="right">5</td>
-<td align="right">1942.2</td>
-<td align="right">905.9</td>
-<td align="right">226.9</td>
-<td align="right">2498.7</td>
-<td align="right">0.1</td>
+<td align="right">269</td>
+<td align="right">924.3</td>
+<td align="right">952.5</td>
+<td align="right">746.5</td>
+<td align="right">1231.8</td>
 </tr>
 <tr class="odd">
-<td align="left">words_4</td>
+<td align="left">LF</td>
 <td align="left">q10</td>
-<td align="right">5</td>
-<td align="right">355.1</td>
-<td align="right">457.5</td>
-<td align="right">229.6</td>
-<td align="right">797.8</td>
-<td align="right">0.7</td>
+<td align="right">269</td>
+<td align="right">304.8</td>
+<td align="right">288.9</td>
+<td align="right">246.6</td>
+<td align="right">331.6</td>
 </tr>
 <tr class="even">
-<td align="left">words_4</td>
+<td align="left">LF</td>
 <td align="left">q90</td>
-<td align="right">5</td>
-<td align="right">3285.2</td>
-<td align="right">1957.8</td>
-<td align="right">873.3</td>
-<td align="right">4293.6</td>
-<td align="right">0.1</td>
+<td align="right">269</td>
+<td align="right">2105.7</td>
+<td align="right">2173.7</td>
+<td align="right">1830.7</td>
+<td align="right">2558.4</td>
 </tr>
 <tr class="odd">
-<td align="left">words_4</td>
+<td align="left">LF</td>
 <td align="left">maximum</td>
-<td align="right">5</td>
-<td align="right">4913.2</td>
-<td align="right">2572.9</td>
-<td align="right">991.1</td>
-<td align="right">6229.5</td>
-<td align="right">0.1</td>
-</tr>
-<tr class="even">
-<td align="left">words_5</td>
-<td align="left">mean</td>
-<td align="right">80</td>
-<td align="right">807.0</td>
-<td align="right">865.3</td>
-<td align="right">738.0</td>
-<td align="right">1013.6</td>
-<td align="right">0.8</td>
-</tr>
-<tr class="odd">
-<td align="left">words_5</td>
-<td align="left">sd</td>
-<td align="right">80</td>
-<td align="right">512.1</td>
-<td align="right">731.8</td>
-<td align="right">507.2</td>
-<td align="right">1084.8</td>
-<td align="right">1.0</td>
-</tr>
-<tr class="even">
-<td align="left">words_5</td>
-<td align="left">q10</td>
-<td align="right">80</td>
-<td align="right">257.9</td>
-<td align="right">286.9</td>
-<td align="right">223.2</td>
-<td align="right">363.7</td>
-<td align="right">0.8</td>
-</tr>
-<tr class="odd">
-<td align="left">words_5</td>
-<td align="left">q90</td>
-<td align="right">80</td>
-<td align="right">1457.1</td>
-<td align="right">1632.1</td>
-<td align="right">1286.5</td>
-<td align="right">2093.9</td>
-<td align="right">0.8</td>
-</tr>
-<tr class="even">
-<td align="left">words_5</td>
-<td align="left">maximum</td>
-<td align="right">80</td>
-<td align="right">2577.4</td>
-<td align="right">4417.4</td>
-<td align="right">2558.6</td>
-<td align="right">8102.2</td>
-<td align="right">1.0</td>
-</tr>
-<tr class="odd">
-<td align="left">words_6</td>
-<td align="left">mean</td>
-<td align="right">516</td>
-<td align="right">1045.9</td>
-<td align="right">1043.5</td>
-<td align="right">971.9</td>
-<td align="right">1129.1</td>
-<td align="right">0.5</td>
-</tr>
-<tr class="even">
-<td align="left">words_6</td>
-<td align="left">sd</td>
-<td align="right">516</td>
-<td align="right">1014.8</td>
-<td align="right">907.6</td>
-<td align="right">746.4</td>
-<td align="right">1091.2</td>
-<td align="right">0.1</td>
-</tr>
-<tr class="odd">
-<td align="left">words_6</td>
-<td align="left">q10</td>
-<td align="right">516</td>
-<td align="right">371.9</td>
-<td align="right">322.0</td>
-<td align="right">289.3</td>
-<td align="right">354.1</td>
-<td align="right">0.0</td>
-</tr>
-<tr class="even">
-<td align="left">words_6</td>
-<td align="left">q90</td>
-<td align="right">516</td>
-<td align="right">1806.7</td>
-<td align="right">2092.6</td>
-<td align="right">1861.1</td>
-<td align="right">2347.8</td>
-<td align="right">1.0</td>
-</tr>
-<tr class="odd">
-<td align="left">words_6</td>
-<td align="left">maximum</td>
-<td align="right">516</td>
-<td align="right">9143.8</td>
-<td align="right">7434.8</td>
-<td align="right">4906.3</td>
-<td align="right">12116.8</td>
-<td align="right">0.2</td>
-</tr>
-<tr class="even">
-<td align="left">words_7</td>
-<td align="left">mean</td>
-<td align="right">1</td>
-<td align="right">82.7</td>
-<td align="right">343.8</td>
-<td align="right">119.8</td>
-<td align="right">786.3</td>
-<td align="right">1.0</td>
-</tr>
-<tr class="odd">
-<td align="left">words_7</td>
-<td align="left">q10</td>
-<td align="right">1</td>
-<td align="right">82.7</td>
-<td align="right">343.8</td>
-<td align="right">119.8</td>
-<td align="right">786.3</td>
-<td align="right">1.0</td>
-</tr>
-<tr class="even">
-<td align="left">words_7</td>
-<td align="left">q90</td>
-<td align="right">1</td>
-<td align="right">82.7</td>
-<td align="right">343.8</td>
-<td align="right">119.8</td>
-<td align="right">786.3</td>
-<td align="right">1.0</td>
-</tr>
-<tr class="odd">
-<td align="left">words_7</td>
-<td align="left">maximum</td>
-<td align="right">1</td>
-<td align="right">82.7</td>
-<td align="right">343.8</td>
-<td align="right">119.8</td>
-<td align="right">786.3</td>
-<td align="right">1.0</td>
+<td align="right">269</td>
+<td align="right">6871.8</td>
+<td align="right">6772.0</td>
+<td align="right">4337.1</td>
+<td align="right">11846.8</td>
 </tr>
 </tbody>
 </table>
@@ -688,19 +623,15 @@ plots for Constant residual variability</a></p>
 <table>
 <caption>Exact-six speech onset sampler diagnostics.</caption>
 <colgroup>
-<col width="15%" />
-<col width="15%" />
-<col width="9%" />
-<col width="13%" />
-<col width="13%" />
 <col width="12%" />
-<col width="13%" />
-<col width="10%" />
+<col width="18%" />
+<col width="18%" />
+<col width="17%" />
+<col width="18%" />
+<col width="14%" />
 </colgroup>
 <thead>
 <tr class="header">
-<th align="right">n_observations</th>
-<th align="right">n_participants</th>
 <th align="right">max_rhat</th>
 <th align="right">min_bulk_ess</th>
 <th align="right">min_tail_ess</th>
@@ -711,30 +642,18 @@ plots for Constant residual variability</a></p>
 </thead>
 <tbody>
 <tr class="odd">
-<td align="right">461</td>
-<td align="right">32</td>
-<td align="right">1.001</td>
-<td align="right">2669.182</td>
-<td align="right">4064.156</td>
+<td align="right">1.002</td>
+<td align="right">2465.763</td>
+<td align="right">3625.907</td>
 <td align="right">0</td>
 <td align="right">0</td>
-<td align="right">0.67</td>
+<td align="right">0.655</td>
 </tr>
 </tbody>
 </table>
 <table>
 <caption>Exact-six speech onset posterior-predictive checks
 (milliseconds).</caption>
-<colgroup>
-<col width="11%" />
-<col width="14%" />
-<col width="5%" />
-<col width="13%" />
-<col width="13%" />
-<col width="10%" />
-<col width="11%" />
-<col width="20%" />
-</colgroup>
 <thead>
 <tr class="header">
 <th align="left">group</th>
@@ -744,159 +663,143 @@ plots for Constant residual variability</a></p>
 <th align="right">estimate</th>
 <th align="right">lower</th>
 <th align="right">upper</th>
-<th align="right">p_rep_greater</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td align="left">LF</td>
+<td align="left">overall</td>
 <td align="left">mean</td>
-<td align="right">210</td>
-<td align="right">1085.5</td>
-<td align="right">1094.3</td>
-<td align="right">983.4</td>
-<td align="right">1234.6</td>
-<td align="right">0.5</td>
+<td align="right">462</td>
+<td align="right">1039.0</td>
+<td align="right">1038.6</td>
+<td align="right">966.0</td>
+<td align="right">1114.6</td>
 </tr>
 <tr class="even">
-<td align="left">LF</td>
+<td align="left">overall</td>
 <td align="left">sd</td>
-<td align="right">210</td>
-<td align="right">1003.4</td>
-<td align="right">986.4</td>
-<td align="right">763.4</td>
-<td align="right">1297.0</td>
-<td align="right">0.4</td>
+<td align="right">462</td>
+<td align="right">980.5</td>
+<td align="right">897.6</td>
+<td align="right">742.4</td>
+<td align="right">1103.6</td>
 </tr>
 <tr class="odd">
-<td align="left">LF</td>
+<td align="left">overall</td>
 <td align="left">q10</td>
-<td align="right">210</td>
-<td align="right">336.1</td>
-<td align="right">311.7</td>
-<td align="right">264.0</td>
-<td align="right">361.4</td>
-<td align="right">0.2</td>
+<td align="right">462</td>
+<td align="right">370.8</td>
+<td align="right">323.6</td>
+<td align="right">288.7</td>
+<td align="right">359.5</td>
 </tr>
 <tr class="even">
-<td align="left">LF</td>
+<td align="left">overall</td>
 <td align="left">q90</td>
-<td align="right">210</td>
-<td align="right">2204.4</td>
-<td align="right">2286.5</td>
-<td align="right">1912.2</td>
-<td align="right">2778.7</td>
-<td align="right">0.6</td>
+<td align="right">462</td>
+<td align="right">1822.7</td>
+<td align="right">2075.7</td>
+<td align="right">1843.5</td>
+<td align="right">2344.1</td>
 </tr>
 <tr class="odd">
-<td align="left">LF</td>
+<td align="left">overall</td>
 <td align="left">maximum</td>
-<td align="right">210</td>
-<td align="right">6871.8</td>
-<td align="right">6594.8</td>
-<td align="right">4196.3</td>
-<td align="right">11020.7</td>
-<td align="right">0.4</td>
+<td align="right">462</td>
+<td align="right">8948.1</td>
+<td align="right">7262.2</td>
+<td align="right">4714.8</td>
+<td align="right">11915.0</td>
 </tr>
 <tr class="even">
 <td align="left">HF</td>
 <td align="left">mean</td>
 <td align="right">251</td>
 <td align="right">1003.5</td>
-<td align="right">999.2</td>
-<td align="right">913.1</td>
-<td align="right">1103.4</td>
-<td align="right">0.4</td>
+<td align="right">997.6</td>
+<td align="right">904.1</td>
+<td align="right">1109.3</td>
 </tr>
 <tr class="odd">
 <td align="left">HF</td>
 <td align="left">sd</td>
 <td align="right">251</td>
 <td align="right">961.8</td>
-<td align="right">808.3</td>
-<td align="right">630.6</td>
-<td align="right">1065.5</td>
-<td align="right">0.1</td>
+<td align="right">808.4</td>
+<td align="right">632.2</td>
+<td align="right">1075.3</td>
 </tr>
 <tr class="even">
 <td align="left">HF</td>
 <td align="left">q10</td>
 <td align="right">251</td>
 <td align="right">386.8</td>
-<td align="right">344.2</td>
-<td align="right">297.8</td>
-<td align="right">394.4</td>
-<td align="right">0.0</td>
+<td align="right">342.5</td>
+<td align="right">293.8</td>
+<td align="right">391.5</td>
 </tr>
 <tr class="odd">
 <td align="left">HF</td>
 <td align="left">q90</td>
 <td align="right">251</td>
 <td align="right">1615.3</td>
-<td align="right">1911.1</td>
-<td align="right">1632.4</td>
-<td align="right">2224.2</td>
-<td align="right">1.0</td>
+<td align="right">1906.7</td>
+<td align="right">1633.6</td>
+<td align="right">2220.5</td>
 </tr>
 <tr class="even">
 <td align="left">HF</td>
 <td align="left">maximum</td>
 <td align="right">251</td>
 <td align="right">8948.1</td>
-<td align="right">5935.3</td>
-<td align="right">3713.1</td>
-<td align="right">9718.8</td>
-<td align="right">0.1</td>
+<td align="right">5995.3</td>
+<td align="right">3735.1</td>
+<td align="right">10661.6</td>
 </tr>
 <tr class="odd">
-<td align="left">words_6</td>
+<td align="left">LF</td>
 <td align="left">mean</td>
-<td align="right">461</td>
-<td align="right">1040.8</td>
-<td align="right">1042.5</td>
-<td align="right">963.1</td>
-<td align="right">1125.4</td>
-<td align="right">0.5</td>
+<td align="right">211</td>
+<td align="right">1081.2</td>
+<td align="right">1087.5</td>
+<td align="right">976.4</td>
+<td align="right">1208.8</td>
 </tr>
 <tr class="even">
-<td align="left">words_6</td>
+<td align="left">LF</td>
 <td align="left">sd</td>
-<td align="right">461</td>
-<td align="right">980.7</td>
-<td align="right">898.4</td>
-<td align="right">744.3</td>
-<td align="right">1093.9</td>
-<td align="right">0.2</td>
+<td align="right">211</td>
+<td align="right">1002.9</td>
+<td align="right">983.6</td>
+<td align="right">763.0</td>
+<td align="right">1269.6</td>
 </tr>
 <tr class="odd">
-<td align="left">words_6</td>
+<td align="left">LF</td>
 <td align="left">q10</td>
-<td align="right">461</td>
-<td align="right">371.8</td>
-<td align="right">327.5</td>
-<td align="right">292.2</td>
-<td align="right">364.6</td>
-<td align="right">0.0</td>
+<td align="right">211</td>
+<td align="right">326.4</td>
+<td align="right">306.3</td>
+<td align="right">261.0</td>
+<td align="right">355.9</td>
 </tr>
 <tr class="even">
-<td align="left">words_6</td>
+<td align="left">LF</td>
 <td align="left">q90</td>
-<td align="right">461</td>
-<td align="right">1826.7</td>
-<td align="right">2083.5</td>
-<td align="right">1844.2</td>
-<td align="right">2364.7</td>
-<td align="right">1.0</td>
+<td align="right">211</td>
+<td align="right">2202.1</td>
+<td align="right">2272.6</td>
+<td align="right">1891.8</td>
+<td align="right">2713.8</td>
 </tr>
 <tr class="odd">
-<td align="left">words_6</td>
+<td align="left">LF</td>
 <td align="left">maximum</td>
-<td align="right">461</td>
-<td align="right">8948.1</td>
-<td align="right">7180.9</td>
-<td align="right">4658.9</td>
-<td align="right">11267.2</td>
-<td align="right">0.2</td>
+<td align="right">211</td>
+<td align="right">6871.8</td>
+<td align="right">6589.0</td>
+<td align="right">4135.6</td>
+<td align="right">10531.8</td>
 </tr>
 </tbody>
 </table>
@@ -909,19 +812,15 @@ plots for Exact-six speech onset</a></p>
 <table>
 <caption>Exact-six speech duration sampler diagnostics.</caption>
 <colgroup>
-<col width="15%" />
-<col width="15%" />
-<col width="9%" />
-<col width="13%" />
-<col width="13%" />
 <col width="12%" />
-<col width="13%" />
-<col width="10%" />
+<col width="18%" />
+<col width="18%" />
+<col width="17%" />
+<col width="18%" />
+<col width="14%" />
 </colgroup>
 <thead>
 <tr class="header">
-<th align="right">n_observations</th>
-<th align="right">n_participants</th>
 <th align="right">max_rhat</th>
 <th align="right">min_bulk_ess</th>
 <th align="right">min_tail_ess</th>
@@ -932,30 +831,18 @@ plots for Exact-six speech onset</a></p>
 </thead>
 <tbody>
 <tr class="odd">
-<td align="right">461</td>
-<td align="right">32</td>
-<td align="right">1.002</td>
-<td align="right">2988.462</td>
-<td align="right">4519.808</td>
+<td align="right">1.001</td>
+<td align="right">2317.945</td>
+<td align="right">3474.458</td>
 <td align="right">0</td>
 <td align="right">0</td>
-<td align="right">0.619</td>
+<td align="right">0.632</td>
 </tr>
 </tbody>
 </table>
 <table>
 <caption>Exact-six speech duration posterior-predictive checks
 (milliseconds).</caption>
-<colgroup>
-<col width="11%" />
-<col width="14%" />
-<col width="5%" />
-<col width="12%" />
-<col width="12%" />
-<col width="11%" />
-<col width="11%" />
-<col width="20%" />
-</colgroup>
 <thead>
 <tr class="header">
 <th align="left">group</th>
@@ -965,159 +852,143 @@ plots for Exact-six speech onset</a></p>
 <th align="right">estimate</th>
 <th align="right">lower</th>
 <th align="right">upper</th>
-<th align="right">p_rep_greater</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td align="left">LF</td>
+<td align="left">overall</td>
 <td align="left">mean</td>
-<td align="right">210</td>
-<td align="right">4742.1</td>
-<td align="right">4734.8</td>
-<td align="right">4569.1</td>
-<td align="right">4915.0</td>
-<td align="right">0.5</td>
+<td align="right">462</td>
+<td align="right">4639.1</td>
+<td align="right">4640.4</td>
+<td align="right">4523.6</td>
+<td align="right">4769.2</td>
 </tr>
 <tr class="even">
-<td align="left">LF</td>
+<td align="left">overall</td>
 <td align="left">sd</td>
-<td align="right">210</td>
-<td align="right">2006.1</td>
-<td align="right">1982.4</td>
-<td align="right">1750.8</td>
-<td align="right">2241.0</td>
-<td align="right">0.4</td>
+<td align="right">462</td>
+<td align="right">1908.3</td>
+<td align="right">1903.7</td>
+<td align="right">1742.1</td>
+<td align="right">2087.0</td>
 </tr>
 <tr class="odd">
-<td align="left">LF</td>
+<td align="left">overall</td>
 <td align="left">q10</td>
-<td align="right">210</td>
-<td align="right">2738.8</td>
-<td align="right">2670.5</td>
-<td align="right">2472.2</td>
-<td align="right">2866.4</td>
-<td align="right">0.3</td>
+<td align="right">462</td>
+<td align="right">2678.6</td>
+<td align="right">2667.8</td>
+<td align="right">2525.7</td>
+<td align="right">2795.3</td>
 </tr>
 <tr class="even">
-<td align="left">LF</td>
+<td align="left">overall</td>
 <td align="left">q90</td>
-<td align="right">210</td>
-<td align="right">8079.2</td>
-<td align="right">7311.7</td>
-<td align="right">6767.1</td>
-<td align="right">7902.4</td>
-<td align="right">0.0</td>
+<td align="right">462</td>
+<td align="right">7525.6</td>
+<td align="right">7075.1</td>
+<td align="right">6641.6</td>
+<td align="right">7508.5</td>
 </tr>
 <tr class="odd">
-<td align="left">LF</td>
+<td align="left">overall</td>
 <td align="left">maximum</td>
-<td align="right">210</td>
+<td align="right">462</td>
 <td align="right">11996.0</td>
-<td align="right">12684.2</td>
-<td align="right">10494.3</td>
-<td align="right">15917.6</td>
-<td align="right">0.7</td>
+<td align="right">13340.4</td>
+<td align="right">11261.3</td>
+<td align="right">16174.5</td>
 </tr>
 <tr class="even">
 <td align="left">HF</td>
 <td align="left">mean</td>
 <td align="right">251</td>
 <td align="right">4561.1</td>
-<td align="right">4567.9</td>
-<td align="right">4424.7</td>
-<td align="right">4728.8</td>
-<td align="right">0.5</td>
+<td align="right">4567.5</td>
+<td align="right">4405.9</td>
+<td align="right">4729.4</td>
 </tr>
 <tr class="odd">
 <td align="left">HF</td>
 <td align="left">sd</td>
 <td align="right">251</td>
 <td align="right">1821.8</td>
-<td align="right">1833.8</td>
-<td align="right">1638.7</td>
-<td align="right">2059.7</td>
-<td align="right">0.5</td>
+<td align="right">1829.5</td>
+<td align="right">1613.9</td>
+<td align="right">2055.8</td>
 </tr>
 <tr class="even">
 <td align="left">HF</td>
 <td align="left">q10</td>
 <td align="right">251</td>
 <td align="right">2678.0</td>
-<td align="right">2687.3</td>
-<td align="right">2517.6</td>
-<td align="right">2862.5</td>
-<td align="right">0.5</td>
+<td align="right">2685.2</td>
+<td align="right">2501.0</td>
+<td align="right">2874.5</td>
 </tr>
 <tr class="odd">
 <td align="left">HF</td>
 <td align="left">q90</td>
 <td align="right">251</td>
 <td align="right">6940.0</td>
-<td align="right">6876.8</td>
-<td align="right">6378.5</td>
-<td align="right">7398.8</td>
-<td align="right">0.4</td>
+<td align="right">6866.6</td>
+<td align="right">6364.4</td>
+<td align="right">7399.7</td>
 </tr>
 <tr class="even">
 <td align="left">HF</td>
 <td align="left">maximum</td>
 <td align="right">251</td>
 <td align="right">11292.0</td>
-<td align="right">12428.6</td>
-<td align="right">10316.9</td>
-<td align="right">15438.2</td>
-<td align="right">0.8</td>
+<td align="right">12438.3</td>
+<td align="right">10197.1</td>
+<td align="right">15713.1</td>
 </tr>
 <tr class="odd">
-<td align="left">words_6</td>
+<td align="left">LF</td>
 <td align="left">mean</td>
-<td align="right">461</td>
-<td align="right">4643.6</td>
-<td align="right">4643.9</td>
-<td align="right">4531.7</td>
-<td align="right">4763.4</td>
-<td align="right">0.5</td>
+<td align="right">211</td>
+<td align="right">4731.8</td>
+<td align="right">4727.1</td>
+<td align="right">4556.8</td>
+<td align="right">4922.2</td>
 </tr>
 <tr class="even">
-<td align="left">words_6</td>
+<td align="left">LF</td>
 <td align="left">sd</td>
-<td align="right">461</td>
-<td align="right">1908.0</td>
-<td align="right">1905.3</td>
-<td align="right">1751.6</td>
-<td align="right">2079.9</td>
-<td align="right">0.5</td>
+<td align="right">211</td>
+<td align="right">2006.9</td>
+<td align="right">1983.4</td>
+<td align="right">1751.3</td>
+<td align="right">2257.3</td>
 </tr>
 <tr class="odd">
-<td align="left">words_6</td>
+<td align="left">LF</td>
 <td align="left">q10</td>
-<td align="right">461</td>
-<td align="right">2684.0</td>
-<td align="right">2674.8</td>
-<td align="right">2552.5</td>
-<td align="right">2803.6</td>
-<td align="right">0.4</td>
+<td align="right">211</td>
+<td align="right">2710.0</td>
+<td align="right">2660.6</td>
+<td align="right">2475.7</td>
+<td align="right">2842.3</td>
 </tr>
 <tr class="even">
-<td align="left">words_6</td>
+<td align="left">LF</td>
 <td align="left">q90</td>
-<td align="right">461</td>
-<td align="right">7548.0</td>
-<td align="right">7093.5</td>
-<td align="right">6728.5</td>
-<td align="right">7499.4</td>
-<td align="right">0.0</td>
+<td align="right">211</td>
+<td align="right">8060.0</td>
+<td align="right">7280.4</td>
+<td align="right">6697.3</td>
+<td align="right">7938.8</td>
 </tr>
 <tr class="odd">
-<td align="left">words_6</td>
+<td align="left">LF</td>
 <td align="left">maximum</td>
-<td align="right">461</td>
+<td align="right">211</td>
 <td align="right">11996.0</td>
-<td align="right">13328.5</td>
-<td align="right">11299.1</td>
-<td align="right">16234.2</td>
-<td align="right">0.9</td>
+<td align="right">12755.7</td>
+<td align="right">10602.2</td>
+<td align="right">15819.0</td>
 </tr>
 </tbody>
 </table>
@@ -1130,19 +1001,15 @@ plots for Exact-six speech duration</a></p>
 <table>
 <caption>Minimum-150-ms speech onset sampler diagnostics.</caption>
 <colgroup>
-<col width="15%" />
-<col width="15%" />
-<col width="9%" />
-<col width="13%" />
-<col width="13%" />
 <col width="12%" />
-<col width="13%" />
-<col width="10%" />
+<col width="18%" />
+<col width="18%" />
+<col width="17%" />
+<col width="18%" />
+<col width="14%" />
 </colgroup>
 <thead>
 <tr class="header">
-<th align="right">n_observations</th>
-<th align="right">n_participants</th>
 <th align="right">max_rhat</th>
 <th align="right">min_bulk_ess</th>
 <th align="right">min_tail_ess</th>
@@ -1153,30 +1020,18 @@ plots for Exact-six speech duration</a></p>
 </thead>
 <tbody>
 <tr class="odd">
-<td align="right">582</td>
-<td align="right">34</td>
 <td align="right">1.001</td>
-<td align="right">3538.113</td>
-<td align="right">6879.33</td>
+<td align="right">3275.254</td>
+<td align="right">6451.779</td>
 <td align="right">0</td>
 <td align="right">0</td>
-<td align="right">0.755</td>
+<td align="right">0.761</td>
 </tr>
 </tbody>
 </table>
 <table>
 <caption>Minimum-150-ms speech onset posterior-predictive checks
 (milliseconds).</caption>
-<colgroup>
-<col width="11%" />
-<col width="14%" />
-<col width="5%" />
-<col width="13%" />
-<col width="13%" />
-<col width="10%" />
-<col width="10%" />
-<col width="20%" />
-</colgroup>
 <thead>
 <tr class="header">
 <th align="left">group</th>
@@ -1186,259 +1041,143 @@ plots for Exact-six speech duration</a></p>
 <th align="right">estimate</th>
 <th align="right">lower</th>
 <th align="right">upper</th>
-<th align="right">p_rep_greater</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td align="left">LF</td>
+<td align="left">overall</td>
 <td align="left">mean</td>
-<td align="right">257</td>
-<td align="right">1063.9</td>
-<td align="right">1059.5</td>
-<td align="right">978.2</td>
-<td align="right">1143.5</td>
-<td align="right">0.5</td>
+<td align="right">583</td>
+<td align="right">1045.3</td>
+<td align="right">1028.0</td>
+<td align="right">974.8</td>
+<td align="right">1085.0</td>
 </tr>
 <tr class="even">
-<td align="left">LF</td>
+<td align="left">overall</td>
 <td align="left">sd</td>
-<td align="right">257</td>
-<td align="right">924.8</td>
-<td align="right">837.9</td>
-<td align="right">679.5</td>
-<td align="right">1026.7</td>
-<td align="right">0.2</td>
+<td align="right">583</td>
+<td align="right">977.6</td>
+<td align="right">801.5</td>
+<td align="right">692.6</td>
+<td align="right">928.6</td>
 </tr>
 <tr class="odd">
-<td align="left">LF</td>
+<td align="left">overall</td>
 <td align="left">q10</td>
-<td align="right">257</td>
-<td align="right">371.5</td>
-<td align="right">359.4</td>
-<td align="right">314.3</td>
-<td align="right">404.6</td>
-<td align="right">0.3</td>
+<td align="right">583</td>
+<td align="right">395.7</td>
+<td align="right">370.9</td>
+<td align="right">341.9</td>
+<td align="right">400.4</td>
 </tr>
 <tr class="even">
-<td align="left">LF</td>
+<td align="left">overall</td>
 <td align="left">q90</td>
-<td align="right">257</td>
-<td align="right">2146.6</td>
-<td align="right">2115.1</td>
-<td align="right">1822.7</td>
-<td align="right">2476.2</td>
-<td align="right">0.4</td>
+<td align="right">583</td>
+<td align="right">1709.7</td>
+<td align="right">1985.9</td>
+<td align="right">1806.3</td>
+<td align="right">2182.3</td>
 </tr>
 <tr class="odd">
-<td align="left">LF</td>
+<td align="left">overall</td>
 <td align="left">maximum</td>
-<td align="right">257</td>
-<td align="right">6871.8</td>
-<td align="right">5622.2</td>
-<td align="right">3800.5</td>
-<td align="right">8685.9</td>
-<td align="right">0.1</td>
+<td align="right">583</td>
+<td align="right">9143.8</td>
+<td align="right">6453.0</td>
+<td align="right">4591.2</td>
+<td align="right">10088.3</td>
 </tr>
 <tr class="even">
 <td align="left">HF</td>
 <td align="left">mean</td>
 <td align="right">325</td>
 <td align="right">1033.1</td>
-<td align="right">1006.5</td>
-<td align="right">937.3</td>
-<td align="right">1081.8</td>
-<td align="right">0.2</td>
+<td align="right">1006.3</td>
+<td align="right">942.6</td>
+<td align="right">1087.1</td>
 </tr>
 <tr class="odd">
 <td align="left">HF</td>
 <td align="left">sd</td>
 <td align="right">325</td>
 <td align="right">1018.9</td>
-<td align="right">763.7</td>
-<td align="right">617.8</td>
-<td align="right">940.8</td>
-<td align="right">0.0</td>
+<td align="right">761.5</td>
+<td align="right">624.1</td>
+<td align="right">950.1</td>
 </tr>
 <tr class="even">
 <td align="left">HF</td>
 <td align="left">q10</td>
 <td align="right">325</td>
 <td align="right">407.2</td>
-<td align="right">388.3</td>
-<td align="right">350.0</td>
-<td align="right">429.2</td>
-<td align="right">0.2</td>
+<td align="right">387.5</td>
+<td align="right">349.9</td>
+<td align="right">427.1</td>
 </tr>
 <tr class="odd">
 <td align="left">HF</td>
 <td align="left">q90</td>
 <td align="right">325</td>
 <td align="right">1634.8</td>
-<td align="right">1881.8</td>
-<td align="right">1657.2</td>
-<td align="right">2148.0</td>
-<td align="right">1.0</td>
+<td align="right">1877.6</td>
+<td align="right">1659.2</td>
+<td align="right">2141.3</td>
 </tr>
 <tr class="even">
 <td align="left">HF</td>
 <td align="left">maximum</td>
 <td align="right">325</td>
 <td align="right">9143.8</td>
-<td align="right">5723.0</td>
-<td align="right">3925.5</td>
-<td align="right">9062.6</td>
-<td align="right">0.0</td>
+<td align="right">5732.5</td>
+<td align="right">3899.3</td>
+<td align="right">8707.1</td>
 </tr>
 <tr class="odd">
-<td align="left">words_4</td>
+<td align="left">LF</td>
 <td align="left">mean</td>
-<td align="right">5</td>
-<td align="right">1465.6</td>
-<td align="right">1050.6</td>
-<td align="right">655.7</td>
-<td align="right">1653.9</td>
-<td align="right">0.1</td>
+<td align="right">258</td>
+<td align="right">1060.5</td>
+<td align="right">1055.4</td>
+<td align="right">975.5</td>
+<td align="right">1139.8</td>
 </tr>
 <tr class="even">
-<td align="left">words_4</td>
+<td align="left">LF</td>
 <td align="left">sd</td>
-<td align="right">5</td>
-<td align="right">1942.2</td>
-<td align="right">909.1</td>
-<td align="right">283.5</td>
-<td align="right">2130.2</td>
-<td align="right">0.0</td>
+<td align="right">258</td>
+<td align="right">924.6</td>
+<td align="right">843.9</td>
+<td align="right">683.5</td>
+<td align="right">1038.8</td>
 </tr>
 <tr class="odd">
-<td align="left">words_4</td>
+<td align="left">LF</td>
 <td align="left">q10</td>
-<td align="right">5</td>
-<td align="right">355.1</td>
-<td align="right">476.6</td>
-<td align="right">276.8</td>
-<td align="right">719.6</td>
-<td align="right">0.9</td>
+<td align="right">258</td>
+<td align="right">370.6</td>
+<td align="right">354.0</td>
+<td align="right">312.4</td>
+<td align="right">398.1</td>
 </tr>
 <tr class="even">
-<td align="left">words_4</td>
+<td align="left">LF</td>
 <td align="left">q90</td>
-<td align="right">5</td>
-<td align="right">3285.2</td>
-<td align="right">1944.2</td>
-<td align="right">972.5</td>
-<td align="right">3661.5</td>
-<td align="right">0.0</td>
+<td align="right">258</td>
+<td align="right">2144.7</td>
+<td align="right">2110.1</td>
+<td align="right">1837.9</td>
+<td align="right">2411.6</td>
 </tr>
 <tr class="odd">
-<td align="left">words_4</td>
+<td align="left">LF</td>
 <td align="left">maximum</td>
-<td align="right">5</td>
-<td align="right">4913.2</td>
-<td align="right">2603.6</td>
-<td align="right">1098.3</td>
-<td align="right">5337.8</td>
-<td align="right">0.0</td>
-</tr>
-<tr class="even">
-<td align="left">words_5</td>
-<td align="left">mean</td>
-<td align="right">75</td>
-<td align="right">853.2</td>
-<td align="right">904.5</td>
-<td align="right">793.2</td>
-<td align="right">1032.3</td>
-<td align="right">0.8</td>
-</tr>
-<tr class="odd">
-<td align="left">words_5</td>
-<td align="left">sd</td>
-<td align="right">75</td>
-<td align="right">495.3</td>
-<td align="right">679.3</td>
-<td align="right">487.0</td>
-<td align="right">974.3</td>
-<td align="right">1.0</td>
-</tr>
-<tr class="even">
-<td align="left">words_5</td>
-<td align="left">q10</td>
-<td align="right">75</td>
-<td align="right">374.6</td>
-<td align="right">359.5</td>
-<td align="right">288.4</td>
-<td align="right">434.7</td>
-<td align="right">0.3</td>
-</tr>
-<tr class="odd">
-<td align="left">words_5</td>
-<td align="left">q90</td>
-<td align="right">75</td>
-<td align="right">1474.9</td>
-<td align="right">1640.8</td>
-<td align="right">1313.6</td>
-<td align="right">2095.4</td>
-<td align="right">0.8</td>
-</tr>
-<tr class="even">
-<td align="left">words_5</td>
-<td align="left">maximum</td>
-<td align="right">75</td>
-<td align="right">2577.4</td>
-<td align="right">4011.0</td>
-<td align="right">2475.0</td>
-<td align="right">7115.0</td>
-<td align="right">1.0</td>
-</tr>
-<tr class="odd">
-<td align="left">words_6</td>
-<td align="left">mean</td>
-<td align="right">502</td>
-<td align="right">1071.5</td>
-<td align="right">1048.4</td>
-<td align="right">991.7</td>
-<td align="right">1109.9</td>
-<td align="right">0.2</td>
-</tr>
-<tr class="even">
-<td align="left">words_6</td>
-<td align="left">sd</td>
-<td align="right">502</td>
-<td align="right">1017.0</td>
-<td align="right">811.6</td>
-<td align="right">695.2</td>
-<td align="right">949.5</td>
-<td align="right">0.0</td>
-</tr>
-<tr class="odd">
-<td align="left">words_6</td>
-<td align="left">q10</td>
-<td align="right">502</td>
-<td align="right">402.2</td>
-<td align="right">378.2</td>
-<td align="right">347.2</td>
-<td align="right">410.2</td>
-<td align="right">0.1</td>
-</tr>
-<tr class="even">
-<td align="left">words_6</td>
-<td align="left">q90</td>
-<td align="right">502</td>
-<td align="right">1851.3</td>
-<td align="right">2033.7</td>
-<td align="right">1847.0</td>
-<td align="right">2244.3</td>
-<td align="right">1.0</td>
-</tr>
-<tr class="odd">
-<td align="left">words_6</td>
-<td align="left">maximum</td>
-<td align="right">502</td>
-<td align="right">9143.8</td>
-<td align="right">6260.5</td>
-<td align="right">4439.7</td>
-<td align="right">9527.9</td>
-<td align="right">0.0</td>
+<td align="right">258</td>
+<td align="right">6871.8</td>
+<td align="right">5715.5</td>
+<td align="right">3863.2</td>
+<td align="right">9671.7</td>
 </tr>
 </tbody>
 </table>
@@ -1448,25 +1187,19 @@ plots for Minimum-150-ms speech onset</a></p>
 </div>
 <div id="participant-omission-speech-onset" class="section level4">
 <h4>Participant omission: speech onset</h4>
-<table style="width:100%;">
+<table>
 <caption>Participant omission speech onset sampler
 diagnostics.</caption>
 <colgroup>
-<col width="11%" />
-<col width="11%" />
-<col width="11%" />
-<col width="8%" />
-<col width="11%" />
-<col width="11%" />
-<col width="11%" />
-<col width="11%" />
-<col width="9%" />
+<col width="12%" />
+<col width="18%" />
+<col width="18%" />
+<col width="17%" />
+<col width="18%" />
+<col width="14%" />
 </colgroup>
 <thead>
 <tr class="header">
-<th align="left">job</th>
-<th align="right">observations</th>
-<th align="right">participants</th>
 <th align="right">max_rhat</th>
 <th align="right">min_bulk_ess</th>
 <th align="right">min_tail_ess</th>
@@ -1477,35 +1210,20 @@ diagnostics.</caption>
 </thead>
 <tbody>
 <tr class="odd">
-<td align="left">speech_onset</td>
-<td align="right">580</td>
-<td align="right">33</td>
 <td align="right">1.001</td>
-<td align="right">3647.509</td>
-<td align="right">6654.414</td>
+<td align="right">3209.293</td>
+<td align="right">6491.369</td>
 <td align="right">0</td>
 <td align="right">0</td>
-<td align="right">0.786</td>
+<td align="right">0.731</td>
 </tr>
 </tbody>
 </table>
 <table>
 <caption>Participant omission speech onset posterior-predictive checks
 (milliseconds).</caption>
-<colgroup>
-<col width="14%" />
-<col width="14%" />
-<col width="11%" />
-<col width="4%" />
-<col width="10%" />
-<col width="10%" />
-<col width="8%" />
-<col width="9%" />
-<col width="16%" />
-</colgroup>
 <thead>
 <tr class="header">
-<th align="left">job</th>
 <th align="left">group</th>
 <th align="left">statistic</th>
 <th align="right">n</th>
@@ -1513,383 +1231,143 @@ diagnostics.</caption>
 <th align="right">estimate</th>
 <th align="right">lower</th>
 <th align="right">upper</th>
-<th align="right">p_rep_greater</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td align="left">speech_onset</td>
 <td align="left">overall</td>
 <td align="left">mean</td>
-<td align="right">580</td>
-<td align="right">986.1</td>
-<td align="right">995.2</td>
-<td align="right">924.3</td>
-<td align="right">1075.1</td>
-<td align="right">0.6</td>
+<td align="right">581</td>
+<td align="right">984.7</td>
+<td align="right">994.2</td>
+<td align="right">921.7</td>
+<td align="right">1075.0</td>
 </tr>
 <tr class="even">
-<td align="left">speech_onset</td>
 <td align="left">overall</td>
 <td align="left">sd</td>
-<td align="right">580</td>
-<td align="right">947.5</td>
-<td align="right">958.2</td>
-<td align="right">736.6</td>
-<td align="right">1281.8</td>
-<td align="right">0.4</td>
+<td align="right">581</td>
+<td align="right">947.3</td>
+<td align="right">946.9</td>
+<td align="right">733.9</td>
+<td align="right">1293.5</td>
 </tr>
 <tr class="odd">
-<td align="left">speech_onset</td>
 <td align="left">overall</td>
 <td align="left">q10</td>
-<td align="right">580</td>
+<td align="right">581</td>
 <td align="right">341.4</td>
-<td align="right">311.7</td>
-<td align="right">277.0</td>
-<td align="right">346.2</td>
-<td align="right">0.0</td>
+<td align="right">310.8</td>
+<td align="right">277.6</td>
+<td align="right">345.4</td>
 </tr>
 <tr class="even">
-<td align="left">speech_onset</td>
 <td align="left">overall</td>
 <td align="left">q90</td>
-<td align="right">580</td>
-<td align="right">1649.3</td>
-<td align="right">1818.8</td>
-<td align="right">1623.6</td>
-<td align="right">2051.3</td>
-<td align="right">0.9</td>
+<td align="right">581</td>
+<td align="right">1648.8</td>
+<td align="right">1813.8</td>
+<td align="right">1612.3</td>
+<td align="right">2053.3</td>
 </tr>
 <tr class="odd">
-<td align="left">speech_onset</td>
 <td align="left">overall</td>
 <td align="left">maximum</td>
-<td align="right">580</td>
+<td align="right">581</td>
 <td align="right">9143.8</td>
-<td align="right">10021.3</td>
-<td align="right">5465.9</td>
-<td align="right">19448.7</td>
-<td align="right">0.4</td>
+<td align="right">9669.9</td>
+<td align="right">5539.1</td>
+<td align="right">20097.0</td>
 </tr>
 <tr class="even">
-<td align="left">speech_onset</td>
-<td align="left">cell:HF</td>
+<td align="left">HF</td>
 <td align="left">mean</td>
 <td align="right">324</td>
 <td align="right">991.9</td>
-<td align="right">977.7</td>
-<td align="right">897.7</td>
-<td align="right">1077.5</td>
-<td align="right">0.4</td>
+<td align="right">977.8</td>
+<td align="right">891.6</td>
+<td align="right">1080.3</td>
 </tr>
 <tr class="odd">
-<td align="left">speech_onset</td>
-<td align="left">cell:HF</td>
+<td align="left">HF</td>
 <td align="left">sd</td>
 <td align="right">324</td>
 <td align="right">1017.1</td>
-<td align="right">891.5</td>
-<td align="right">650.0</td>
-<td align="right">1305.8</td>
-<td align="right">0.2</td>
+<td align="right">887.3</td>
+<td align="right">640.3</td>
+<td align="right">1239.9</td>
 </tr>
 <tr class="even">
-<td align="left">speech_onset</td>
-<td align="left">cell:HF</td>
+<td align="left">HF</td>
 <td align="left">q10</td>
 <td align="right">324</td>
 <td align="right">379.8</td>
-<td align="right">331.9</td>
-<td align="right">283.7</td>
-<td align="right">378.0</td>
-<td align="right">0.0</td>
+<td align="right">332.6</td>
+<td align="right">287.2</td>
+<td align="right">379.7</td>
 </tr>
 <tr class="odd">
-<td align="left">speech_onset</td>
-<td align="left">cell:HF</td>
+<td align="left">HF</td>
 <td align="left">q90</td>
 <td align="right">324</td>
 <td align="right">1587.7</td>
-<td align="right">1725.9</td>
-<td align="right">1504.1</td>
-<td align="right">1989.2</td>
-<td align="right">0.9</td>
+<td align="right">1725.1</td>
+<td align="right">1492.8</td>
+<td align="right">2006.4</td>
 </tr>
 <tr class="even">
-<td align="left">speech_onset</td>
-<td align="left">cell:HF</td>
+<td align="left">HF</td>
 <td align="left">maximum</td>
 <td align="right">324</td>
 <td align="right">9143.8</td>
-<td align="right">8158.7</td>
-<td align="right">4435.3</td>
-<td align="right">16507.1</td>
-<td align="right">0.3</td>
+<td align="right">7985.1</td>
+<td align="right">4378.6</td>
+<td align="right">15614.6</td>
 </tr>
 <tr class="odd">
-<td align="left">speech_onset</td>
-<td align="left">cell:LF</td>
+<td align="left">LF</td>
 <td align="left">mean</td>
-<td align="right">256</td>
-<td align="right">978.8</td>
-<td align="right">1017.4</td>
-<td align="right">916.4</td>
-<td align="right">1140.6</td>
-<td align="right">0.7</td>
+<td align="right">257</td>
+<td align="right">975.7</td>
+<td align="right">1014.8</td>
+<td align="right">911.0</td>
+<td align="right">1136.9</td>
 </tr>
 <tr class="even">
-<td align="left">speech_onset</td>
-<td align="left">cell:LF</td>
+<td align="left">LF</td>
 <td align="left">sd</td>
-<td align="right">256</td>
-<td align="right">853.2</td>
-<td align="right">1012.2</td>
-<td align="right">718.0</td>
-<td align="right">1482.8</td>
-<td align="right">0.8</td>
+<td align="right">257</td>
+<td align="right">853.0</td>
+<td align="right">998.5</td>
+<td align="right">711.1</td>
+<td align="right">1495.1</td>
 </tr>
 <tr class="odd">
-<td align="left">speech_onset</td>
-<td align="left">cell:LF</td>
+<td align="left">LF</td>
 <td align="left">q10</td>
-<td align="right">256</td>
-<td align="right">304.7</td>
-<td align="right">292.1</td>
-<td align="right">246.7</td>
-<td align="right">343.4</td>
-<td align="right">0.3</td>
+<td align="right">257</td>
+<td align="right">296.6</td>
+<td align="right">289.6</td>
+<td align="right">246.4</td>
+<td align="right">336.9</td>
 </tr>
 <tr class="even">
-<td align="left">speech_onset</td>
-<td align="left">cell:LF</td>
+<td align="left">LF</td>
 <td align="left">q90</td>
-<td align="right">256</td>
-<td align="right">1961.9</td>
-<td align="right">1940.4</td>
-<td align="right">1632.8</td>
-<td align="right">2322.5</td>
-<td align="right">0.4</td>
+<td align="right">257</td>
+<td align="right">1934.9</td>
+<td align="right">1928.7</td>
+<td align="right">1620.1</td>
+<td align="right">2299.5</td>
 </tr>
 <tr class="odd">
-<td align="left">speech_onset</td>
-<td align="left">cell:LF</td>
+<td align="left">LF</td>
 <td align="left">maximum</td>
-<td align="right">256</td>
+<td align="right">257</td>
 <td align="right">5922.7</td>
-<td align="right">8423.5</td>
-<td align="right">4473.5</td>
-<td align="right">16190.8</td>
-<td align="right">0.8</td>
-</tr>
-<tr class="even">
-<td align="left">speech_onset</td>
-<td align="left">word count:6</td>
-<td align="left">mean</td>
-<td align="right">494</td>
-<td align="right">1012.1</td>
-<td align="right">1012.4</td>
-<td align="right">933.1</td>
-<td align="right">1105.5</td>
-<td align="right">0.5</td>
-</tr>
-<tr class="odd">
-<td align="left">speech_onset</td>
-<td align="left">word count:6</td>
-<td align="left">sd</td>
-<td align="right">494</td>
-<td align="right">985.8</td>
-<td align="right">977.2</td>
-<td align="right">738.8</td>
-<td align="right">1339.9</td>
-<td align="right">0.4</td>
-</tr>
-<tr class="even">
-<td align="left">speech_onset</td>
-<td align="left">word count:6</td>
-<td align="left">q10</td>
-<td align="right">494</td>
-<td align="right">370.4</td>
-<td align="right">318.6</td>
-<td align="right">281.7</td>
-<td align="right">357.3</td>
-<td align="right">0.0</td>
-</tr>
-<tr class="odd">
-<td align="left">speech_onset</td>
-<td align="left">word count:6</td>
-<td align="left">q90</td>
-<td align="right">494</td>
-<td align="right">1679.5</td>
-<td align="right">1847.2</td>
-<td align="right">1615.1</td>
-<td align="right">2101.0</td>
-<td align="right">0.9</td>
-</tr>
-<tr class="even">
-<td align="left">speech_onset</td>
-<td align="left">word count:6</td>
-<td align="left">maximum</td>
-<td align="right">494</td>
-<td align="right">9143.8</td>
-<td align="right">9783.7</td>
-<td align="right">5364.3</td>
-<td align="right">18898.9</td>
-<td align="right">0.4</td>
-</tr>
-<tr class="odd">
-<td align="left">speech_onset</td>
-<td align="left">word count:5</td>
-<td align="left">mean</td>
-<td align="right">80</td>
-<td align="right">807.0</td>
-<td align="right">889.1</td>
-<td align="right">757.0</td>
-<td align="right">1061.0</td>
-<td align="right">0.9</td>
-</tr>
-<tr class="even">
-<td align="left">speech_onset</td>
-<td align="left">word count:5</td>
-<td align="left">sd</td>
-<td align="right">80</td>
-<td align="right">512.1</td>
-<td align="right">771.0</td>
-<td align="right">493.0</td>
-<td align="right">1322.3</td>
-<td align="right">1.0</td>
-</tr>
-<tr class="odd">
-<td align="left">speech_onset</td>
-<td align="left">word count:5</td>
-<td align="left">q10</td>
-<td align="right">80</td>
-<td align="right">257.9</td>
-<td align="right">286.0</td>
-<td align="right">209.1</td>
-<td align="right">366.6</td>
-<td align="right">0.7</td>
-</tr>
-<tr class="even">
-<td align="left">speech_onset</td>
-<td align="left">word count:5</td>
-<td align="left">q90</td>
-<td align="right">80</td>
-<td align="right">1457.1</td>
-<td align="right">1621.9</td>
-<td align="right">1303.2</td>
-<td align="right">2107.0</td>
-<td align="right">0.8</td>
-</tr>
-<tr class="odd">
-<td align="left">speech_onset</td>
-<td align="left">word count:5</td>
-<td align="left">maximum</td>
-<td align="right">80</td>
-<td align="right">2577.4</td>
-<td align="right">4852.4</td>
-<td align="right">2518.9</td>
-<td align="right">10480.0</td>
-<td align="right">1.0</td>
-</tr>
-<tr class="even">
-<td align="left">speech_onset</td>
-<td align="left">word count:4</td>
-<td align="left">mean</td>
-<td align="right">5</td>
-<td align="right">1465.6</td>
-<td align="right">1125.7</td>
-<td align="right">641.8</td>
-<td align="right">1903.1</td>
-<td align="right">0.1</td>
-</tr>
-<tr class="odd">
-<td align="left">speech_onset</td>
-<td align="left">word count:4</td>
-<td align="left">sd</td>
-<td align="right">5</td>
-<td align="right">1942.2</td>
-<td align="right">1008.1</td>
-<td align="right">285.6</td>
-<td align="right">2565.2</td>
-<td align="right">0.1</td>
-</tr>
-<tr class="even">
-<td align="left">speech_onset</td>
-<td align="left">word count:4</td>
-<td align="left">q10</td>
-<td align="right">5</td>
-<td align="right">355.1</td>
-<td align="right">466.2</td>
-<td align="right">232.6</td>
-<td align="right">789.9</td>
-<td align="right">0.8</td>
-</tr>
-<tr class="odd">
-<td align="left">speech_onset</td>
-<td align="left">word count:4</td>
-<td align="left">q90</td>
-<td align="right">5</td>
-<td align="right">3285.2</td>
-<td align="right">2126.2</td>
-<td align="right">989.4</td>
-<td align="right">4356.3</td>
-<td align="right">0.1</td>
-</tr>
-<tr class="even">
-<td align="left">speech_onset</td>
-<td align="left">word count:4</td>
-<td align="left">maximum</td>
-<td align="right">5</td>
-<td align="right">4913.2</td>
-<td align="right">2816.8</td>
-<td align="right">1122.4</td>
-<td align="right">6538.5</td>
-<td align="right">0.1</td>
-</tr>
-<tr class="odd">
-<td align="left">speech_onset</td>
-<td align="left">word count:7</td>
-<td align="left">mean</td>
-<td align="right">1</td>
-<td align="right">82.7</td>
-<td align="right">326.4</td>
-<td align="right">134.6</td>
-<td align="right">679.6</td>
-<td align="right">1.0</td>
-</tr>
-<tr class="even">
-<td align="left">speech_onset</td>
-<td align="left">word count:7</td>
-<td align="left">q10</td>
-<td align="right">1</td>
-<td align="right">82.7</td>
-<td align="right">326.4</td>
-<td align="right">134.6</td>
-<td align="right">679.6</td>
-<td align="right">1.0</td>
-</tr>
-<tr class="odd">
-<td align="left">speech_onset</td>
-<td align="left">word count:7</td>
-<td align="left">q90</td>
-<td align="right">1</td>
-<td align="right">82.7</td>
-<td align="right">326.4</td>
-<td align="right">134.6</td>
-<td align="right">679.6</td>
-<td align="right">1.0</td>
-</tr>
-<tr class="even">
-<td align="left">speech_onset</td>
-<td align="left">word count:7</td>
-<td align="left">maximum</td>
-<td align="right">1</td>
-<td align="right">82.7</td>
-<td align="right">326.4</td>
-<td align="right">134.6</td>
-<td align="right">679.6</td>
-<td align="right">1.0</td>
+<td align="right">8174.4</td>
+<td align="right">4516.7</td>
+<td align="right">16496.8</td>
 </tr>
 </tbody>
 </table>
@@ -1903,21 +1381,15 @@ plots for Participant omission speech onset</a></p>
 <caption>Participant omission speech duration sampler
 diagnostics.</caption>
 <colgroup>
+<col width="12%" />
+<col width="18%" />
+<col width="18%" />
+<col width="17%" />
+<col width="18%" />
 <col width="14%" />
-<col width="11%" />
-<col width="11%" />
-<col width="8%" />
-<col width="11%" />
-<col width="11%" />
-<col width="10%" />
-<col width="11%" />
-<col width="8%" />
 </colgroup>
 <thead>
 <tr class="header">
-<th align="left">job</th>
-<th align="right">observations</th>
-<th align="right">participants</th>
 <th align="right">max_rhat</th>
 <th align="right">min_bulk_ess</th>
 <th align="right">min_tail_ess</th>
@@ -1928,46 +1400,20 @@ diagnostics.</caption>
 </thead>
 <tbody>
 <tr class="odd">
-<td align="left">speech_duration</td>
-<td align="right">580</td>
-<td align="right">33</td>
 <td align="right">1.001</td>
-<td align="right">3297.262</td>
-<td align="right">6196.168</td>
+<td align="right">2373.157</td>
+<td align="right">5129.84</td>
 <td align="right">0</td>
 <td align="right">0</td>
-<td align="right">0.631</td>
-</tr>
-<tr class="even">
-<td align="left">speech_duration</td>
-<td align="right">580</td>
-<td align="right">33</td>
-<td align="right">1.003</td>
-<td align="right">2683.289</td>
-<td align="right">5218.265</td>
-<td align="right">0</td>
-<td align="right">0</td>
-<td align="right">0.615</td>
+<td align="right">0.604</td>
 </tr>
 </tbody>
 </table>
 <table>
 <caption>Participant omission speech duration posterior-predictive
 checks (milliseconds).</caption>
-<colgroup>
-<col width="17%" />
-<col width="14%" />
-<col width="10%" />
-<col width="4%" />
-<col width="9%" />
-<col width="9%" />
-<col width="8%" />
-<col width="8%" />
-<col width="15%" />
-</colgroup>
 <thead>
 <tr class="header">
-<th align="left">job</th>
 <th align="left">group</th>
 <th align="left">statistic</th>
 <th align="right">n</th>
@@ -1975,383 +1421,143 @@ checks (milliseconds).</caption>
 <th align="right">estimate</th>
 <th align="right">lower</th>
 <th align="right">upper</th>
-<th align="right">p_rep_greater</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td align="left">speech_duration</td>
 <td align="left">overall</td>
 <td align="left">mean</td>
-<td align="right">580</td>
-<td align="right">4568.0</td>
-<td align="right">4567.6</td>
-<td align="right">4452.2</td>
-<td align="right">4676.5</td>
-<td align="right">0.5</td>
+<td align="right">581</td>
+<td align="right">4564.5</td>
+<td align="right">4561.3</td>
+<td align="right">4454.1</td>
+<td align="right">4669.3</td>
 </tr>
 <tr class="even">
-<td align="left">speech_duration</td>
 <td align="left">overall</td>
 <td align="left">sd</td>
-<td align="right">580</td>
+<td align="right">581</td>
 <td align="right">1968.9</td>
-<td align="right">1944.8</td>
-<td align="right">1781.4</td>
-<td align="right">2123.5</td>
-<td align="right">0.4</td>
+<td align="right">1947.2</td>
+<td align="right">1783.9</td>
+<td align="right">2142.1</td>
 </tr>
 <tr class="odd">
-<td align="left">speech_duration</td>
 <td align="left">overall</td>
 <td align="left">q10</td>
-<td align="right">580</td>
-<td align="right">2645.2</td>
-<td align="right">2561.0</td>
-<td align="right">2449.1</td>
-<td align="right">2678.9</td>
-<td align="right">0.1</td>
+<td align="right">581</td>
+<td align="right">2638.0</td>
+<td align="right">2556.1</td>
+<td align="right">2435.1</td>
+<td align="right">2675.9</td>
 </tr>
 <tr class="even">
-<td align="left">speech_duration</td>
 <td align="left">overall</td>
 <td align="left">q90</td>
-<td align="right">580</td>
+<td align="right">581</td>
 <td align="right">7196.0</td>
-<td align="right">6950.7</td>
-<td align="right">6617.0</td>
-<td align="right">7313.3</td>
-<td align="right">0.1</td>
+<td align="right">6949.9</td>
+<td align="right">6614.9</td>
+<td align="right">7324.1</td>
 </tr>
 <tr class="odd">
-<td align="left">speech_duration</td>
 <td align="left">overall</td>
 <td align="left">maximum</td>
-<td align="right">580</td>
+<td align="right">581</td>
 <td align="right">17148.0</td>
-<td align="right">14339.8</td>
-<td align="right">11901.2</td>
-<td align="right">17643.5</td>
-<td align="right">0.1</td>
+<td align="right">14367.7</td>
+<td align="right">11852.6</td>
+<td align="right">18054.8</td>
 </tr>
 <tr class="even">
-<td align="left">speech_duration</td>
-<td align="left">cell:HF</td>
+<td align="left">HF</td>
 <td align="left">mean</td>
 <td align="right">324</td>
 <td align="right">4518.4</td>
-<td align="right">4516.3</td>
-<td align="right">4377.2</td>
-<td align="right">4658.5</td>
-<td align="right">0.5</td>
+<td align="right">4514.0</td>
+<td align="right">4383.2</td>
+<td align="right">4656.1</td>
 </tr>
 <tr class="odd">
-<td align="left">speech_duration</td>
-<td align="left">cell:HF</td>
+<td align="left">HF</td>
 <td align="left">sd</td>
 <td align="right">324</td>
 <td align="right">1806.4</td>
-<td align="right">1790.3</td>
-<td align="right">1595.3</td>
-<td align="right">2010.2</td>
-<td align="right">0.4</td>
+<td align="right">1787.9</td>
+<td align="right">1602.8</td>
+<td align="right">2014.5</td>
 </tr>
 <tr class="even">
-<td align="left">speech_duration</td>
-<td align="left">cell:HF</td>
+<td align="left">HF</td>
 <td align="left">q10</td>
 <td align="right">324</td>
 <td align="right">2638.0</td>
-<td align="right">2623.3</td>
-<td align="right">2453.2</td>
-<td align="right">2797.0</td>
-<td align="right">0.4</td>
+<td align="right">2627.9</td>
+<td align="right">2462.3</td>
+<td align="right">2788.1</td>
 </tr>
 <tr class="odd">
-<td align="left">speech_duration</td>
-<td align="left">cell:HF</td>
+<td align="left">HF</td>
 <td align="left">q90</td>
 <td align="right">324</td>
 <td align="right">6984.8</td>
-<td align="right">6696.0</td>
-<td align="right">6298.3</td>
-<td align="right">7141.5</td>
-<td align="right">0.1</td>
+<td align="right">6696.6</td>
+<td align="right">6304.4</td>
+<td align="right">7160.6</td>
 </tr>
 <tr class="even">
-<td align="left">speech_duration</td>
-<td align="left">cell:HF</td>
+<td align="left">HF</td>
 <td align="left">maximum</td>
 <td align="right">324</td>
 <td align="right">11292.0</td>
-<td align="right">12845.4</td>
-<td align="right">10469.9</td>
-<td align="right">16122.2</td>
-<td align="right">0.9</td>
+<td align="right">12821.5</td>
+<td align="right">10482.1</td>
+<td align="right">16498.2</td>
 </tr>
 <tr class="odd">
-<td align="left">speech_duration</td>
-<td align="left">cell:LF</td>
+<td align="left">LF</td>
 <td align="left">mean</td>
-<td align="right">256</td>
-<td align="right">4630.8</td>
-<td align="right">4632.6</td>
-<td align="right">4472.1</td>
-<td align="right">4801.2</td>
-<td align="right">0.5</td>
+<td align="right">257</td>
+<td align="right">4622.8</td>
+<td align="right">4620.9</td>
+<td align="right">4460.7</td>
+<td align="right">4788.6</td>
 </tr>
 <tr class="even">
-<td align="left">speech_duration</td>
-<td align="left">cell:LF</td>
+<td align="left">LF</td>
 <td align="left">sd</td>
-<td align="right">256</td>
-<td align="right">2159.1</td>
-<td align="right">2121.3</td>
-<td align="right">1872.7</td>
-<td align="right">2387.1</td>
-<td align="right">0.4</td>
+<td align="right">257</td>
+<td align="right">2158.7</td>
+<td align="right">2128.4</td>
+<td align="right">1885.1</td>
+<td align="right">2398.1</td>
 </tr>
 <tr class="odd">
-<td align="left">speech_duration</td>
-<td align="left">cell:LF</td>
+<td align="left">LF</td>
 <td align="left">q10</td>
-<td align="right">256</td>
-<td align="right">2658.0</td>
-<td align="right">2495.8</td>
-<td align="right">2319.7</td>
-<td align="right">2675.5</td>
-<td align="right">0.0</td>
+<td align="right">257</td>
+<td align="right">2646.0</td>
+<td align="right">2483.9</td>
+<td align="right">2314.8</td>
+<td align="right">2655.8</td>
 </tr>
 <tr class="even">
-<td align="left">speech_duration</td>
-<td align="left">cell:LF</td>
+<td align="left">LF</td>
 <td align="left">q90</td>
-<td align="right">256</td>
-<td align="right">7868.0</td>
-<td align="right">7297.0</td>
-<td align="right">6773.5</td>
-<td align="right">7898.8</td>
-<td align="right">0.0</td>
+<td align="right">257</td>
+<td align="right">7842.4</td>
+<td align="right">7299.5</td>
+<td align="right">6754.3</td>
+<td align="right">7923.7</td>
 </tr>
 <tr class="odd">
-<td align="left">speech_duration</td>
-<td align="left">cell:LF</td>
+<td align="left">LF</td>
 <td align="left">maximum</td>
-<td align="right">256</td>
+<td align="right">257</td>
 <td align="right">17148.0</td>
-<td align="right">13929.2</td>
-<td align="right">11359.1</td>
-<td align="right">17576.8</td>
-<td align="right">0.0</td>
-</tr>
-<tr class="even">
-<td align="left">speech_duration</td>
-<td align="left">word count:6</td>
-<td align="left">mean</td>
-<td align="right">494</td>
-<td align="right">4639.8</td>
-<td align="right">4663.6</td>
-<td align="right">4539.8</td>
-<td align="right">4779.0</td>
-<td align="right">0.6</td>
-</tr>
-<tr class="odd">
-<td align="left">speech_duration</td>
-<td align="left">word count:6</td>
-<td align="left">sd</td>
-<td align="right">494</td>
-<td align="right">1923.8</td>
-<td align="right">1978.8</td>
-<td align="right">1800.7</td>
-<td align="right">2172.2</td>
-<td align="right">0.7</td>
-</tr>
-<tr class="even">
-<td align="left">speech_duration</td>
-<td align="left">word count:6</td>
-<td align="left">q10</td>
-<td align="right">494</td>
-<td align="right">2679.8</td>
-<td align="right">2652.7</td>
-<td align="right">2525.7</td>
-<td align="right">2779.1</td>
-<td align="right">0.3</td>
-</tr>
-<tr class="odd">
-<td align="left">speech_duration</td>
-<td align="left">word count:6</td>
-<td align="left">q90</td>
-<td align="right">494</td>
-<td align="right">7436.0</td>
-<td align="right">7148.0</td>
-<td align="right">6770.9</td>
-<td align="right">7574.2</td>
-<td align="right">0.1</td>
-</tr>
-<tr class="even">
-<td align="left">speech_duration</td>
-<td align="left">word count:6</td>
-<td align="left">maximum</td>
-<td align="right">494</td>
-<td align="right">11996.0</td>
-<td align="right">14264.1</td>
-<td align="right">11897.1</td>
-<td align="right">17615.2</td>
-<td align="right">1.0</td>
-</tr>
-<tr class="odd">
-<td align="left">speech_duration</td>
-<td align="left">word count:5</td>
-<td align="left">mean</td>
-<td align="right">80</td>
-<td align="right">4204.1</td>
-<td align="right">4029.9</td>
-<td align="right">3786.9</td>
-<td align="right">4285.8</td>
-<td align="right">0.1</td>
-</tr>
-<tr class="even">
-<td align="left">speech_duration</td>
-<td align="left">word count:5</td>
-<td align="left">sd</td>
-<td align="right">80</td>
-<td align="right">2219.7</td>
-<td align="right">1661.2</td>
-<td align="right">1396.1</td>
-<td align="right">2021.2</td>
-<td align="right">0.0</td>
-</tr>
-<tr class="odd">
-<td align="left">speech_duration</td>
-<td align="left">word count:5</td>
-<td align="left">q10</td>
-<td align="right">80</td>
-<td align="right">2186.0</td>
-<td align="right">2188.8</td>
-<td align="right">1965.3</td>
-<td align="right">2452.9</td>
-<td align="right">0.5</td>
-</tr>
-<tr class="even">
-<td align="left">speech_duration</td>
-<td align="left">word count:5</td>
-<td align="left">q90</td>
-<td align="right">80</td>
-<td align="right">6268.0</td>
-<td align="right">6092.0</td>
-<td align="right">5484.1</td>
-<td align="right">6823.3</td>
-<td align="right">0.3</td>
-</tr>
-<tr class="odd">
-<td align="left">speech_duration</td>
-<td align="left">word count:5</td>
-<td align="left">maximum</td>
-<td align="right">80</td>
-<td align="right">17148.0</td>
-<td align="right">10244.0</td>
-<td align="right">7498.6</td>
-<td align="right">14418.3</td>
-<td align="right">0.0</td>
-</tr>
-<tr class="even">
-<td align="left">speech_duration</td>
-<td align="left">word count:4</td>
-<td align="left">mean</td>
-<td align="right">5</td>
-<td align="right">3535.2</td>
-<td align="right">3988.6</td>
-<td align="right">3246.5</td>
-<td align="right">4875.6</td>
-<td align="right">0.9</td>
-</tr>
-<tr class="odd">
-<td align="left">speech_duration</td>
-<td align="left">word count:4</td>
-<td align="left">sd</td>
-<td align="right">5</td>
-<td align="right">1639.9</td>
-<td align="right">1056.1</td>
-<td align="right">393.2</td>
-<td align="right">2001.1</td>
-<td align="right">0.1</td>
-</tr>
-<tr class="even">
-<td align="left">speech_duration</td>
-<td align="left">word count:4</td>
-<td align="left">q10</td>
-<td align="right">5</td>
-<td align="right">2549.6</td>
-<td align="right">3056.7</td>
-<td align="right">2288.5</td>
-<td align="right">3911.0</td>
-<td align="right">0.9</td>
-</tr>
-<tr class="odd">
-<td align="left">speech_duration</td>
-<td align="left">word count:4</td>
-<td align="left">q90</td>
-<td align="right">5</td>
-<td align="right">5135.2</td>
-<td align="right">5057.5</td>
-<td align="right">3861.2</td>
-<td align="right">6667.7</td>
-<td align="right">0.4</td>
-</tr>
-<tr class="even">
-<td align="left">speech_duration</td>
-<td align="left">word count:4</td>
-<td align="left">maximum</td>
-<td align="right">5</td>
-<td align="right">6428.0</td>
-<td align="right">5443.2</td>
-<td align="right">4001.0</td>
-<td align="right">7602.2</td>
-<td align="right">0.1</td>
-</tr>
-<tr class="odd">
-<td align="left">speech_duration</td>
-<td align="left">word count:7</td>
-<td align="left">mean</td>
-<td align="right">1</td>
-<td align="right">3366.0</td>
-<td align="right">3041.2</td>
-<td align="right">1991.6</td>
-<td align="right">4446.6</td>
-<td align="right">0.3</td>
-</tr>
-<tr class="even">
-<td align="left">speech_duration</td>
-<td align="left">word count:7</td>
-<td align="left">q10</td>
-<td align="right">1</td>
-<td align="right">3366.0</td>
-<td align="right">3041.2</td>
-<td align="right">1991.6</td>
-<td align="right">4446.6</td>
-<td align="right">0.3</td>
-</tr>
-<tr class="odd">
-<td align="left">speech_duration</td>
-<td align="left">word count:7</td>
-<td align="left">q90</td>
-<td align="right">1</td>
-<td align="right">3366.0</td>
-<td align="right">3041.2</td>
-<td align="right">1991.6</td>
-<td align="right">4446.6</td>
-<td align="right">0.3</td>
-</tr>
-<tr class="even">
-<td align="left">speech_duration</td>
-<td align="left">word count:7</td>
-<td align="left">maximum</td>
-<td align="right">1</td>
-<td align="right">3366.0</td>
-<td align="right">3041.2</td>
-<td align="right">1991.6</td>
-<td align="right">4446.6</td>
-<td align="right">0.3</td>
+<td align="right">13982.3</td>
+<td align="right">11443.3</td>
+<td align="right">17751.7</td>
 </tr>
 </tbody>
 </table>
@@ -4941,22 +4147,22 @@ summaries.</caption>
 <tr class="odd">
 <td align="left">Central-four recall accuracy</td>
 <td align="right">7</td>
-<td align="right">1.001</td>
-<td align="right">1991.727</td>
+<td align="right">1.000</td>
+<td align="right">2769.424</td>
 <td align="right">0</td>
 </tr>
 <tr class="even">
 <td align="left">Ordered bigram recall accuracy</td>
 <td align="right">7</td>
-<td align="right">1.001</td>
-<td align="right">2735.807</td>
+<td align="right">1.002</td>
+<td align="right">3065.008</td>
 <td align="right">0</td>
 </tr>
 <tr class="odd">
 <td align="left">Recall accuracy by location</td>
-<td align="right">17</td>
+<td align="right">18</td>
 <td align="right">1.001</td>
-<td align="right">2221.482</td>
+<td align="right">3852.849</td>
 <td align="right">0</td>
 </tr>
 <tr class="even">
@@ -4977,14 +4183,14 @@ summaries.</caption>
 <td align="left">Speech onset</td>
 <td align="right">17</td>
 <td align="right">1.001</td>
-<td align="right">2541.988</td>
+<td align="right">3265.062</td>
 <td align="right">0</td>
 </tr>
 <tr class="odd">
 <td align="left">Speech duration</td>
 <td align="right">12</td>
-<td align="right">1.003</td>
-<td align="right">2812.937</td>
+<td align="right">1.001</td>
+<td align="right">2160.293</td>
 <td align="right">0</td>
 </tr>
 </tbody>
@@ -5019,283 +4225,292 @@ diagnostics.</caption>
 <tr class="odd">
 <td align="left">Central-four recall accuracy</td>
 <td align="left">b_conditionHF</td>
-<td align="right">-0.791</td>
-<td align="right">-1.313</td>
-<td align="right">-0.291</td>
-<td align="right">1.001</td>
-<td align="right">1991.727</td>
+<td align="right">-0.815</td>
+<td align="right">-1.314</td>
+<td align="right">-0.317</td>
+<td align="right">1.000</td>
+<td align="right">2769.424</td>
 </tr>
 <tr class="even">
 <td align="left">Central-four recall accuracy</td>
 <td align="left">b_conditionLF</td>
-<td align="right">-1.318</td>
-<td align="right">-1.852</td>
-<td align="right">-0.821</td>
-<td align="right">1.001</td>
-<td align="right">2305.101</td>
+<td align="right">-1.326</td>
+<td align="right">-1.834</td>
+<td align="right">-0.820</td>
+<td align="right">1.000</td>
+<td align="right">3206.332</td>
 </tr>
 <tr class="odd">
 <td align="left">Central-four recall accuracy</td>
 <td align="left">prior_b</td>
 <td align="right">-1.500</td>
 <td align="right">-2.688</td>
-<td align="right">-0.333</td>
+<td align="right">-0.318</td>
 <td align="right">1.000</td>
-<td align="right">14903.164</td>
+<td align="right">15093.003</td>
 </tr>
 <tr class="even">
 <td align="left">Central-four recall accuracy</td>
 <td align="left">prior_sd_id</td>
-<td align="right">2.759</td>
-<td align="right">0.092</td>
-<td align="right">10.581</td>
+<td align="right">2.760</td>
+<td align="right">0.077</td>
+<td align="right">10.320</td>
 <td align="right">1.000</td>
-<td align="right">14390.951</td>
+<td align="right">15066.293</td>
 </tr>
 <tr class="odd">
 <td align="left">Central-four recall accuracy</td>
 <td align="left">prior_cor_id</td>
-<td align="right">0.000</td>
-<td align="right">-0.634</td>
-<td align="right">0.633</td>
+<td align="right">0.005</td>
+<td align="right">-0.633</td>
+<td align="right">0.638</td>
 <td align="right">1.000</td>
-<td align="right">15018.835</td>
+<td align="right">14763.778</td>
 </tr>
 <tr class="even">
 <td align="left">Central-four recall accuracy</td>
 <td align="left">prior_sd_stim_id</td>
-<td align="right">2.736</td>
-<td align="right">0.084</td>
-<td align="right">10.445</td>
+<td align="right">2.735</td>
+<td align="right">0.085</td>
+<td align="right">10.379</td>
 <td align="right">1.000</td>
-<td align="right">15151.266</td>
+<td align="right">14906.920</td>
 </tr>
 <tr class="odd">
 <td align="left">Central-four recall accuracy</td>
 <td align="left">lprior</td>
-<td align="right">-6.053</td>
-<td align="right">-8.177</td>
-<td align="right">-4.758</td>
-<td align="right">1.001</td>
-<td align="right">2402.827</td>
+<td align="right">-5.968</td>
+<td align="right">-8.127</td>
+<td align="right">-4.729</td>
+<td align="right">1.000</td>
+<td align="right">3299.604</td>
 </tr>
 <tr class="even">
 <td align="left">Ordered bigram recall accuracy</td>
 <td align="left">b_conditionHF</td>
-<td align="right">1.131</td>
-<td align="right">0.655</td>
-<td align="right">1.611</td>
-<td align="right">1.001</td>
-<td align="right">2735.807</td>
+<td align="right">1.083</td>
+<td align="right">0.624</td>
+<td align="right">1.550</td>
+<td align="right">1.002</td>
+<td align="right">3065.008</td>
 </tr>
 <tr class="odd">
 <td align="left">Ordered bigram recall accuracy</td>
 <td align="left">b_conditionLF</td>
-<td align="right">0.174</td>
-<td align="right">-0.291</td>
-<td align="right">0.625</td>
-<td align="right">1.001</td>
-<td align="right">3123.371</td>
+<td align="right">0.151</td>
+<td align="right">-0.301</td>
+<td align="right">0.599</td>
+<td align="right">1.002</td>
+<td align="right">3284.968</td>
 </tr>
 <tr class="even">
 <td align="left">Ordered bigram recall accuracy</td>
 <td align="left">prior_b</td>
-<td align="right">0.347</td>
-<td align="right">-0.818</td>
-<td align="right">1.503</td>
+<td align="right">0.353</td>
+<td align="right">-0.842</td>
+<td align="right">1.568</td>
 <td align="right">1.000</td>
-<td align="right">15184.872</td>
+<td align="right">14704.686</td>
 </tr>
 <tr class="odd">
 <td align="left">Ordered bigram recall accuracy</td>
 <td align="left">prior_sd_id</td>
-<td align="right">2.747</td>
-<td align="right">0.095</td>
-<td align="right">10.403</td>
+<td align="right">2.727</td>
+<td align="right">0.083</td>
+<td align="right">10.350</td>
 <td align="right">1.000</td>
-<td align="right">15135.981</td>
+<td align="right">14968.603</td>
 </tr>
 <tr class="even">
 <td align="left">Ordered bigram recall accuracy</td>
 <td align="left">prior_cor_id</td>
-<td align="right">0.002</td>
+<td align="right">0.005</td>
 <td align="right">-0.633</td>
-<td align="right">0.631</td>
+<td align="right">0.630</td>
 <td align="right">1.000</td>
-<td align="right">14996.291</td>
+<td align="right">14274.785</td>
 </tr>
 <tr class="odd">
 <td align="left">Ordered bigram recall accuracy</td>
 <td align="left">prior_sd_stim_id</td>
-<td align="right">2.724</td>
-<td align="right">0.087</td>
-<td align="right">10.329</td>
+<td align="right">2.757</td>
+<td align="right">0.079</td>
+<td align="right">10.440</td>
 <td align="right">1.000</td>
-<td align="right">14833.539</td>
+<td align="right">14846.452</td>
 </tr>
 <tr class="even">
 <td align="left">Ordered bigram recall accuracy</td>
 <td align="left">lprior</td>
-<td align="right">-6.113</td>
-<td align="right">-7.823</td>
-<td align="right">-5.005</td>
+<td align="right">-6.003</td>
+<td align="right">-7.638</td>
+<td align="right">-4.956</td>
 <td align="right">1.001</td>
-<td align="right">4496.990</td>
+<td align="right">5121.332</td>
 </tr>
 <tr class="odd">
 <td align="left">Recall accuracy by location</td>
 <td align="left">b_conditionHF_F1</td>
-<td align="right">1.819</td>
-<td align="right">1.476</td>
-<td align="right">2.167</td>
+<td align="right">1.817</td>
+<td align="right">1.467</td>
+<td align="right">2.163</td>
 <td align="right">1.000</td>
-<td align="right">2221.482</td>
+<td align="right">3964.204</td>
 </tr>
 <tr class="even">
 <td align="left">Recall accuracy by location</td>
 <td align="left">b_conditionHF_F2</td>
-<td align="right">0.462</td>
-<td align="right">0.105</td>
-<td align="right">0.808</td>
+<td align="right">0.439</td>
+<td align="right">0.071</td>
+<td align="right">0.796</td>
 <td align="right">1.000</td>
-<td align="right">2756.857</td>
+<td align="right">4632.228</td>
 </tr>
 <tr class="odd">
 <td align="left">Recall accuracy by location</td>
 <td align="left">b_conditionHF_RF1</td>
-<td align="right">2.100</td>
-<td align="right">1.594</td>
-<td align="right">2.628</td>
-<td align="right">1.000</td>
-<td align="right">2984.354</td>
+<td align="right">2.063</td>
+<td align="right">1.569</td>
+<td align="right">2.574</td>
+<td align="right">1.001</td>
+<td align="right">4535.412</td>
 </tr>
 <tr class="even">
 <td align="left">Recall accuracy by location</td>
 <td align="left">b_conditionHF_RF2</td>
-<td align="right">0.594</td>
-<td align="right">0.244</td>
-<td align="right">0.934</td>
-<td align="right">1.000</td>
-<td align="right">2298.500</td>
+<td align="right">0.578</td>
+<td align="right">0.219</td>
+<td align="right">0.928</td>
+<td align="right">1.001</td>
+<td align="right">4399.741</td>
 </tr>
 <tr class="odd">
 <td align="left">Recall accuracy by location</td>
 <td align="left">b_conditionHF_T1</td>
-<td align="right">1.758</td>
-<td align="right">1.397</td>
-<td align="right">2.128</td>
-<td align="right">1.000</td>
-<td align="right">2414.363</td>
+<td align="right">1.761</td>
+<td align="right">1.388</td>
+<td align="right">2.135</td>
+<td align="right">1.001</td>
+<td align="right">4455.595</td>
 </tr>
 <tr class="even">
 <td align="left">Recall accuracy by location</td>
 <td align="left">b_conditionHF_T2</td>
-<td align="right">1.470</td>
-<td align="right">1.056</td>
-<td align="right">1.902</td>
+<td align="right">1.467</td>
+<td align="right">1.040</td>
+<td align="right">1.899</td>
 <td align="right">1.000</td>
-<td align="right">2620.360</td>
+<td align="right">4596.081</td>
 </tr>
 <tr class="odd">
 <td align="left">Recall accuracy by location</td>
 <td align="left">b_conditionLF_F1</td>
-<td align="right">2.022</td>
-<td align="right">1.555</td>
-<td align="right">2.509</td>
+<td align="right">2.013</td>
+<td align="right">1.549</td>
+<td align="right">2.494</td>
 <td align="right">1.001</td>
-<td align="right">3109.079</td>
+<td align="right">4697.044</td>
 </tr>
 <tr class="even">
 <td align="left">Recall accuracy by location</td>
 <td align="left">b_conditionLF_F2</td>
-<td align="right">0.236</td>
-<td align="right">-0.108</td>
-<td align="right">0.575</td>
-<td align="right">1.001</td>
-<td align="right">3092.029</td>
+<td align="right">0.231</td>
+<td align="right">-0.124</td>
+<td align="right">0.579</td>
+<td align="right">1.000</td>
+<td align="right">5715.192</td>
 </tr>
 <tr class="odd">
 <td align="left">Recall accuracy by location</td>
 <td align="left">b_conditionLF_RF1</td>
-<td align="right">2.855</td>
-<td align="right">2.056</td>
-<td align="right">3.746</td>
-<td align="right">1.001</td>
-<td align="right">3683.003</td>
+<td align="right">2.748</td>
+<td align="right">1.985</td>
+<td align="right">3.558</td>
+<td align="right">1.000</td>
+<td align="right">6063.061</td>
 </tr>
 <tr class="even">
 <td align="left">Recall accuracy by location</td>
 <td align="left">b_conditionLF_RF2</td>
 <td align="right">0.773</td>
-<td align="right">0.408</td>
-<td align="right">1.136</td>
-<td align="right">1.000</td>
-<td align="right">2899.372</td>
+<td align="right">0.400</td>
+<td align="right">1.128</td>
+<td align="right">1.001</td>
+<td align="right">5392.431</td>
 </tr>
 <tr class="odd">
 <td align="left">Recall accuracy by location</td>
 <td align="left">b_conditionLF_T1</td>
-<td align="right">1.273</td>
-<td align="right">0.941</td>
-<td align="right">1.606</td>
+<td align="right">1.283</td>
+<td align="right">0.939</td>
+<td align="right">1.620</td>
 <td align="right">1.001</td>
-<td align="right">2351.870</td>
+<td align="right">3852.849</td>
 </tr>
 <tr class="even">
 <td align="left">Recall accuracy by location</td>
 <td align="left">b_conditionLF_T2</td>
-<td align="right">0.741</td>
-<td align="right">0.406</td>
-<td align="right">1.072</td>
+<td align="right">0.752</td>
+<td align="right">0.408</td>
+<td align="right">1.094</td>
 <td align="right">1.001</td>
-<td align="right">2383.890</td>
+<td align="right">4158.027</td>
 </tr>
 <tr class="odd">
 <td align="left">Recall accuracy by location</td>
 <td align="left">prior_b</td>
-<td align="right">1.004</td>
-<td align="right">-0.193</td>
-<td align="right">2.200</td>
+<td align="right">0.995</td>
+<td align="right">-0.186</td>
+<td align="right">2.196</td>
 <td align="right">1.000</td>
-<td align="right">14900.731</td>
+<td align="right">15061.217</td>
 </tr>
 <tr class="even">
 <td align="left">Recall accuracy by location</td>
 <td align="left">prior_sd_id</td>
-<td align="right">2.764</td>
-<td align="right">0.087</td>
-<td align="right">10.551</td>
+<td align="right">2.735</td>
+<td align="right">0.090</td>
+<td align="right">10.176</td>
 <td align="right">1.000</td>
-<td align="right">14691.130</td>
+<td align="right">15395.811</td>
 </tr>
 <tr class="odd">
 <td align="left">Recall accuracy by location</td>
 <td align="left">prior_cor_id</td>
-<td align="right">0.000</td>
+<td align="right">-0.001</td>
 <td align="right">-0.440</td>
-<td align="right">0.438</td>
+<td align="right">0.447</td>
 <td align="right">1.000</td>
-<td align="right">14567.975</td>
+<td align="right">14482.930</td>
 </tr>
 <tr class="even">
 <td align="left">Recall accuracy by location</td>
 <td align="left">prior_sd_stim_id</td>
-<td align="right">2.769</td>
-<td align="right">0.084</td>
-<td align="right">10.366</td>
+<td align="right">2.754</td>
+<td align="right">0.083</td>
+<td align="right">10.644</td>
 <td align="right">1.000</td>
-<td align="right">14444.455</td>
+<td align="right">14311.000</td>
 </tr>
 <tr class="odd">
 <td align="left">Recall accuracy by location</td>
-<td align="left">lprior</td>
-<td align="right">-35.056</td>
-<td align="right">-44.879</td>
-<td align="right">-26.197</td>
+<td align="left">prior_sd_trial_id</td>
+<td align="right">2.784</td>
+<td align="right">0.084</td>
+<td align="right">10.732</td>
 <td align="right">1.000</td>
-<td align="right">6095.347</td>
+<td align="right">14514.453</td>
 </tr>
 <tr class="even">
+<td align="left">Recall accuracy by location</td>
+<td align="left">lprior</td>
+<td align="right">-36.874</td>
+<td align="right">-46.894</td>
+<td align="right">-28.109</td>
+<td align="right">1.000</td>
+<td align="right">7691.698</td>
+</tr>
+<tr class="odd">
 <td align="left">Recognition accuracy</td>
 <td align="left">b_conditionfoil_foil</td>
 <td align="right">1.508</td>
@@ -5304,7 +4519,7 @@ diagnostics.</caption>
 <td align="right">1.000</td>
 <td align="right">2367.381</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">Recognition accuracy</td>
 <td align="left">b_conditionHF_F2</td>
 <td align="right">0.778</td>
@@ -5313,7 +4528,7 @@ diagnostics.</caption>
 <td align="right">1.000</td>
 <td align="right">5502.923</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">Recognition accuracy</td>
 <td align="left">b_conditionHF_F3</td>
 <td align="right">0.700</td>
@@ -5322,7 +4537,7 @@ diagnostics.</caption>
 <td align="right">1.000</td>
 <td align="right">6500.590</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">Recognition accuracy</td>
 <td align="left">b_conditionHF_T1</td>
 <td align="right">1.088</td>
@@ -5331,7 +4546,7 @@ diagnostics.</caption>
 <td align="right">1.000</td>
 <td align="right">7336.262</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">Recognition accuracy</td>
 <td align="left">b_conditionHF_T2</td>
 <td align="right">0.688</td>
@@ -5340,7 +4555,7 @@ diagnostics.</caption>
 <td align="right">1.000</td>
 <td align="right">6991.158</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">Recognition accuracy</td>
 <td align="left">b_conditionLF_F2</td>
 <td align="right">0.668</td>
@@ -5349,7 +4564,7 @@ diagnostics.</caption>
 <td align="right">1.000</td>
 <td align="right">6541.980</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">Recognition accuracy</td>
 <td align="left">b_conditionLF_F3</td>
 <td align="right">0.429</td>
@@ -5358,7 +4573,7 @@ diagnostics.</caption>
 <td align="right">1.000</td>
 <td align="right">6755.883</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">Recognition accuracy</td>
 <td align="left">b_conditionLF_T1</td>
 <td align="right">0.736</td>
@@ -5367,7 +4582,7 @@ diagnostics.</caption>
 <td align="right">1.000</td>
 <td align="right">6567.385</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">Recognition accuracy</td>
 <td align="left">b_conditionLF_T2</td>
 <td align="right">0.572</td>
@@ -5376,7 +4591,7 @@ diagnostics.</caption>
 <td align="right">1.000</td>
 <td align="right">6824.337</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">Recognition accuracy</td>
 <td align="left">prior_b</td>
 <td align="right">0.814</td>
@@ -5385,7 +4600,7 @@ diagnostics.</caption>
 <td align="right">1.000</td>
 <td align="right">14967.626</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">Recognition accuracy</td>
 <td align="left">prior_sd_id</td>
 <td align="right">2.769</td>
@@ -5394,7 +4609,7 @@ diagnostics.</caption>
 <td align="right">1.000</td>
 <td align="right">15018.482</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">Recognition accuracy</td>
 <td align="left">prior_cor_id</td>
 <td align="right">0.000</td>
@@ -5403,7 +4618,7 @@ diagnostics.</caption>
 <td align="right">1.000</td>
 <td align="right">14927.152</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">Recognition accuracy</td>
 <td align="left">prior_sd_word</td>
 <td align="right">2.747</td>
@@ -5412,7 +4627,7 @@ diagnostics.</caption>
 <td align="right">1.000</td>
 <td align="right">14352.452</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">Recognition accuracy</td>
 <td align="left">prior_cor_word</td>
 <td align="right">-0.002</td>
@@ -5421,7 +4636,7 @@ diagnostics.</caption>
 <td align="right">1.000</td>
 <td align="right">14738.650</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">Recognition accuracy</td>
 <td align="left">lprior</td>
 <td align="right">-53.551</td>
@@ -5430,7 +4645,7 @@ diagnostics.</caption>
 <td align="right">1.001</td>
 <td align="right">5949.640</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">Recognition reaction time</td>
 <td align="left">b_conditionfoil_foil</td>
 <td align="right">6.837</td>
@@ -5439,7 +4654,7 @@ diagnostics.</caption>
 <td align="right">1.004</td>
 <td align="right">591.514</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">Recognition reaction time</td>
 <td align="left">b_conditionHF_F2</td>
 <td align="right">6.809</td>
@@ -5448,7 +4663,7 @@ diagnostics.</caption>
 <td align="right">1.004</td>
 <td align="right">630.604</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">Recognition reaction time</td>
 <td align="left">b_conditionHF_F3</td>
 <td align="right">6.895</td>
@@ -5457,7 +4672,7 @@ diagnostics.</caption>
 <td align="right">1.004</td>
 <td align="right">639.483</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">Recognition reaction time</td>
 <td align="left">b_conditionHF_T1</td>
 <td align="right">6.817</td>
@@ -5466,7 +4681,7 @@ diagnostics.</caption>
 <td align="right">1.004</td>
 <td align="right">633.173</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">Recognition reaction time</td>
 <td align="left">b_conditionHF_T2</td>
 <td align="right">6.829</td>
@@ -5475,7 +4690,7 @@ diagnostics.</caption>
 <td align="right">1.004</td>
 <td align="right">652.496</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">Recognition reaction time</td>
 <td align="left">b_conditionLF_F2</td>
 <td align="right">6.822</td>
@@ -5484,7 +4699,7 @@ diagnostics.</caption>
 <td align="right">1.004</td>
 <td align="right">641.494</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">Recognition reaction time</td>
 <td align="left">b_conditionLF_F3</td>
 <td align="right">6.856</td>
@@ -5493,7 +4708,7 @@ diagnostics.</caption>
 <td align="right">1.003</td>
 <td align="right">647.589</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">Recognition reaction time</td>
 <td align="left">b_conditionLF_T1</td>
 <td align="right">6.828</td>
@@ -5502,7 +4717,7 @@ diagnostics.</caption>
 <td align="right">1.004</td>
 <td align="right">636.503</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">Recognition reaction time</td>
 <td align="left">b_conditionLF_T2</td>
 <td align="right">6.854</td>
@@ -5511,7 +4726,7 @@ diagnostics.</caption>
 <td align="right">1.003</td>
 <td align="right">673.764</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">Recognition reaction time</td>
 <td align="left">sigma</td>
 <td align="right">0.477</td>
@@ -5520,7 +4735,7 @@ diagnostics.</caption>
 <td align="right">1.000</td>
 <td align="right">26315.828</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">Recognition reaction time</td>
 <td align="left">prior_b</td>
 <td align="right">6.504</td>
@@ -5529,7 +4744,7 @@ diagnostics.</caption>
 <td align="right">1.000</td>
 <td align="right">14814.926</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">Recognition reaction time</td>
 <td align="left">prior_sigma</td>
 <td align="right">2.747</td>
@@ -5538,7 +4753,7 @@ diagnostics.</caption>
 <td align="right">1.000</td>
 <td align="right">14714.254</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">Recognition reaction time</td>
 <td align="left">prior_sd_id</td>
 <td align="right">2.733</td>
@@ -5547,7 +4762,7 @@ diagnostics.</caption>
 <td align="right">1.000</td>
 <td align="right">15008.347</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">Recognition reaction time</td>
 <td align="left">prior_cor_id</td>
 <td align="right">0.001</td>
@@ -5556,7 +4771,7 @@ diagnostics.</caption>
 <td align="right">1.000</td>
 <td align="right">15131.798</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">Recognition reaction time</td>
 <td align="left">prior_sd_word</td>
 <td align="right">2.723</td>
@@ -5565,7 +4780,7 @@ diagnostics.</caption>
 <td align="right">1.000</td>
 <td align="right">14866.481</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">Recognition reaction time</td>
 <td align="left">prior_cor_word</td>
 <td align="right">-0.001</td>
@@ -5574,7 +4789,7 @@ diagnostics.</caption>
 <td align="right">1.000</td>
 <td align="right">14543.484</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">Recognition reaction time</td>
 <td align="left">lprior</td>
 <td align="right">-28.803</td>
@@ -5583,266 +4798,266 @@ diagnostics.</caption>
 <td align="right">1.000</td>
 <td align="right">7419.259</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">Speech onset</td>
 <td align="left">b_sigma_Intercept</td>
-<td align="right">-0.909</td>
-<td align="right">-1.081</td>
-<td align="right">-0.737</td>
-<td align="right">1.001</td>
-<td align="right">4926.654</td>
+<td align="right">-0.912</td>
+<td align="right">-1.084</td>
+<td align="right">-0.738</td>
+<td align="right">1.000</td>
+<td align="right">6857.469</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">Speech onset</td>
 <td align="left">b_ndt_Intercept</td>
-<td align="right">2.149</td>
-<td align="right">1.117</td>
-<td align="right">3.024</td>
+<td align="right">2.148</td>
+<td align="right">1.100</td>
+<td align="right">3.025</td>
 <td align="right">1.000</td>
-<td align="right">29466.206</td>
-</tr>
-<tr class="even">
-<td align="left">Speech onset</td>
-<td align="left">b_freqLF</td>
-<td align="right">6.458</td>
-<td align="right">6.257</td>
-<td align="right">6.648</td>
-<td align="right">1.001</td>
-<td align="right">2541.988</td>
+<td align="right">39583.925</td>
 </tr>
 <tr class="odd">
 <td align="left">Speech onset</td>
-<td align="left">b_freqHF</td>
-<td align="right">6.494</td>
-<td align="right">6.306</td>
-<td align="right">6.674</td>
+<td align="left">b_freqLF</td>
+<td align="right">6.459</td>
+<td align="right">6.257</td>
+<td align="right">6.653</td>
 <td align="right">1.001</td>
-<td align="right">2650.796</td>
+<td align="right">3265.062</td>
 </tr>
 <tr class="even">
+<td align="left">Speech onset</td>
+<td align="left">b_freqHF</td>
+<td align="right">6.496</td>
+<td align="right">6.306</td>
+<td align="right">6.677</td>
+<td align="right">1.001</td>
+<td align="right">3414.309</td>
+</tr>
+<tr class="odd">
 <td align="left">Speech onset</td>
 <td align="left">b_words_from_six</td>
 <td align="right">-0.139</td>
-<td align="right">-0.243</td>
-<td align="right">-0.031</td>
+<td align="right">-0.246</td>
+<td align="right">-0.029</td>
 <td align="right">1.000</td>
-<td align="right">20450.915</td>
+<td align="right">29446.226</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">Speech onset</td>
 <td align="left">Intercept_sigma</td>
-<td align="right">-0.909</td>
-<td align="right">-1.081</td>
-<td align="right">-0.737</td>
-<td align="right">1.001</td>
-<td align="right">4926.654</td>
+<td align="right">-0.912</td>
+<td align="right">-1.084</td>
+<td align="right">-0.738</td>
+<td align="right">1.000</td>
+<td align="right">6857.469</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">Speech onset</td>
 <td align="left">Intercept_ndt</td>
-<td align="right">2.149</td>
-<td align="right">1.117</td>
-<td align="right">3.024</td>
+<td align="right">2.148</td>
+<td align="right">1.100</td>
+<td align="right">3.025</td>
 <td align="right">1.000</td>
-<td align="right">29466.206</td>
+<td align="right">39583.925</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">Speech onset</td>
 <td align="left">prior_b_freqLF</td>
-<td align="right">6.506</td>
-<td align="right">1.715</td>
-<td align="right">11.371</td>
+<td align="right">6.514</td>
+<td align="right">1.795</td>
+<td align="right">11.124</td>
 <td align="right">1.000</td>
-<td align="right">20180.389</td>
+<td align="right">20066.533</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">Speech onset</td>
 <td align="left">prior_b_freqHF</td>
-<td align="right">6.489</td>
-<td align="right">1.718</td>
-<td align="right">11.196</td>
+<td align="right">6.491</td>
+<td align="right">1.687</td>
+<td align="right">11.199</td>
 <td align="right">1.000</td>
-<td align="right">19877.567</td>
+<td align="right">20299.063</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">Speech onset</td>
 <td align="left">prior_b_words_from_six</td>
-<td align="right">0.004</td>
-<td align="right">-0.973</td>
-<td align="right">0.981</td>
+<td align="right">-0.003</td>
+<td align="right">-0.977</td>
+<td align="right">0.979</td>
 <td align="right">1.000</td>
-<td align="right">20175.535</td>
+<td align="right">19878.175</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">Speech onset</td>
 <td align="left">prior_Intercept_sigma</td>
-<td align="right">-0.002</td>
-<td align="right">-1.971</td>
-<td align="right">1.971</td>
+<td align="right">-0.015</td>
+<td align="right">-1.970</td>
+<td align="right">1.924</td>
 <td align="right">1.000</td>
-<td align="right">19618.929</td>
+<td align="right">20133.452</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">Speech onset</td>
 <td align="left">prior_Intercept_ndt</td>
-<td align="right">3.402</td>
-<td align="right">1.934</td>
+<td align="right">3.399</td>
+<td align="right">1.946</td>
 <td align="right">4.885</td>
 <td align="right">1.000</td>
-<td align="right">20422.106</td>
+<td align="right">19699.426</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">Speech onset</td>
 <td align="left">prior_sd_item</td>
-<td align="right">1.115</td>
-<td align="right">0.037</td>
-<td align="right">4.288</td>
+<td align="right">1.091</td>
+<td align="right">0.035</td>
+<td align="right">4.144</td>
 <td align="right">1.000</td>
-<td align="right">19152.301</td>
+<td align="right">19678.063</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">Speech onset</td>
 <td align="left">prior_sd_participant</td>
-<td align="right">1.104</td>
-<td align="right">0.037</td>
-<td align="right">4.177</td>
+<td align="right">1.113</td>
+<td align="right">0.033</td>
+<td align="right">4.240</td>
 <td align="right">1.000</td>
-<td align="right">19645.712</td>
+<td align="right">20341.652</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">Speech onset</td>
 <td align="left">prior_cor_participant</td>
-<td align="right">0.005</td>
-<td align="right">-0.811</td>
-<td align="right">0.805</td>
+<td align="right">0.006</td>
+<td align="right">-0.810</td>
+<td align="right">0.812</td>
 <td align="right">1.000</td>
-<td align="right">20185.782</td>
+<td align="right">19931.724</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">Speech onset</td>
 <td align="left">prior_sd_participant__1</td>
-<td align="right">0.400</td>
-<td align="right">0.017</td>
-<td align="right">1.118</td>
+<td align="right">0.396</td>
+<td align="right">0.016</td>
+<td align="right">1.108</td>
 <td align="right">1.000</td>
-<td align="right">18661.225</td>
-</tr>
-<tr class="even">
-<td align="left">Speech onset</td>
-<td align="left">lprior</td>
-<td align="right">-11.132</td>
-<td align="right">-14.597</td>
-<td align="right">-8.828</td>
-<td align="right">1.000</td>
-<td align="right">12157.541</td>
+<td align="right">18589.331</td>
 </tr>
 <tr class="odd">
-<td align="left">Speech duration</td>
-<td align="left">b_freqLF</td>
-<td align="right">8.333</td>
-<td align="right">8.223</td>
-<td align="right">8.444</td>
-<td align="right">1.003</td>
-<td align="right">2812.937</td>
+<td align="left">Speech onset</td>
+<td align="left">lprior</td>
+<td align="right">-11.179</td>
+<td align="right">-14.646</td>
+<td align="right">-8.838</td>
+<td align="right">1.000</td>
+<td align="right">16223.884</td>
 </tr>
 <tr class="even">
+<td align="left">Speech duration</td>
+<td align="left">b_freqLF</td>
+<td align="right">8.332</td>
+<td align="right">8.227</td>
+<td align="right">8.439</td>
+<td align="right">1.001</td>
+<td align="right">2160.293</td>
+</tr>
+<tr class="odd">
 <td align="left">Speech duration</td>
 <td align="left">b_freqHF</td>
 <td align="right">8.339</td>
-<td align="right">8.235</td>
-<td align="right">8.443</td>
-<td align="right">1.003</td>
-<td align="right">2846.713</td>
+<td align="right">8.238</td>
+<td align="right">8.438</td>
+<td align="right">1.001</td>
+<td align="right">2166.189</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">Speech duration</td>
 <td align="left">b_words_from_six</td>
 <td align="right">0.069</td>
 <td align="right">0.015</td>
-<td align="right">0.123</td>
+<td align="right">0.124</td>
 <td align="right">1.000</td>
-<td align="right">28978.328</td>
+<td align="right">20121.177</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">Speech duration</td>
 <td align="left">sigma</td>
 <td align="right">0.192</td>
 <td align="right">0.180</td>
 <td align="right">0.205</td>
 <td align="right">1.000</td>
-<td align="right">18014.858</td>
+<td align="right">13580.155</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">Speech duration</td>
 <td align="left">prior_b_freqLF</td>
-<td align="right">8.006</td>
-<td align="right">3.296</td>
-<td align="right">12.694</td>
+<td align="right">7.992</td>
+<td align="right">3.317</td>
+<td align="right">12.704</td>
 <td align="right">1.000</td>
-<td align="right">19955.022</td>
+<td align="right">20000.911</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">Speech duration</td>
 <td align="left">prior_b_freqHF</td>
-<td align="right">7.981</td>
-<td align="right">3.215</td>
-<td align="right">12.693</td>
+<td align="right">7.955</td>
+<td align="right">3.112</td>
+<td align="right">12.605</td>
 <td align="right">1.000</td>
-<td align="right">20046.687</td>
+<td align="right">18897.027</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">Speech duration</td>
 <td align="left">prior_b_words_from_six</td>
-<td align="right">0.001</td>
-<td align="right">-0.993</td>
-<td align="right">0.992</td>
+<td align="right">0.010</td>
+<td align="right">-0.988</td>
+<td align="right">0.982</td>
 <td align="right">1.000</td>
-<td align="right">20132.896</td>
+<td align="right">19846.133</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">Speech duration</td>
 <td align="left">prior_sigma</td>
-<td align="right">1.120</td>
-<td align="right">0.036</td>
-<td align="right">4.222</td>
+<td align="right">1.102</td>
+<td align="right">0.031</td>
+<td align="right">4.163</td>
 <td align="right">1.000</td>
-<td align="right">20270.196</td>
+<td align="right">20168.833</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">Speech duration</td>
 <td align="left">prior_sd_item</td>
-<td align="right">1.106</td>
-<td align="right">0.032</td>
-<td align="right">4.194</td>
+<td align="right">1.097</td>
+<td align="right">0.034</td>
+<td align="right">4.145</td>
 <td align="right">1.000</td>
-<td align="right">20017.362</td>
-</tr>
-<tr class="even">
-<td align="left">Speech duration</td>
-<td align="left">prior_sd_participant</td>
-<td align="right">1.102</td>
-<td align="right">0.036</td>
-<td align="right">4.102</td>
-<td align="right">1.000</td>
-<td align="right">19489.781</td>
+<td align="right">20304.616</td>
 </tr>
 <tr class="odd">
 <td align="left">Speech duration</td>
-<td align="left">prior_cor_participant</td>
-<td align="right">-0.002</td>
-<td align="right">-0.812</td>
-<td align="right">0.810</td>
+<td align="left">prior_sd_participant</td>
+<td align="right">1.105</td>
+<td align="right">0.034</td>
+<td align="right">4.125</td>
 <td align="right">1.000</td>
-<td align="right">19863.315</td>
+<td align="right">20439.030</td>
 </tr>
 <tr class="even">
 <td align="left">Speech duration</td>
+<td align="left">prior_cor_participant</td>
+<td align="right">-0.001</td>
+<td align="right">-0.812</td>
+<td align="right">0.808</td>
+<td align="right">1.000</td>
+<td align="right">20417.685</td>
+</tr>
+<tr class="odd">
+<td align="left">Speech duration</td>
 <td align="left">lprior</td>
-<td align="right">-7.847</td>
-<td align="right">-9.674</td>
-<td align="right">-6.521</td>
-<td align="right">1.001</td>
-<td align="right">9548.632</td>
+<td align="right">-7.850</td>
+<td align="right">-9.601</td>
+<td align="right">-6.539</td>
+<td align="right">1.000</td>
+<td align="right">7636.414</td>
 </tr>
 </tbody>
 </table>
@@ -5878,35 +5093,35 @@ existing fitted draws and do not require new model fits.</p>
 <td align="left">Recall accuracy by location</td>
 <td align="left">T2 - T1</td>
 <td align="left">percentage points</td>
-<td align="left">6.31 [-1.44, 13.81]</td>
-<td align="left">.053</td>
+<td align="left">6.17 [-1.82, 13.98]</td>
+<td align="left">.061</td>
 </tr>
 <tr class="even">
 <td align="left">Recall accuracy by location</td>
 <td align="left">F2 - F1</td>
 <td align="left">percentage points</td>
-<td align="left">7.57 [-1.74, 16.74]</td>
-<td align="left">.053</td>
+<td align="left">7.11 [-2.55, 16.46]</td>
+<td align="left">.071</td>
 </tr>
 <tr class="odd">
 <td align="left">Recall accuracy by location</td>
 <td align="left">RF2 - RF1</td>
 <td align="left">percentage points</td>
-<td align="left">1.35 [-7.53, 10.31]</td>
-<td align="left">.380</td>
+<td align="left">0.79 [-8.44, 10.01]</td>
+<td align="left">.428</td>
 </tr>
 <tr class="even">
 <td align="left">Recall accuracy by location</td>
 <td align="left">Post-fillers - pre-fillers</td>
 <td align="left">percentage points</td>
-<td align="left">4.46 [-2.27, 11.10]</td>
-<td align="left">.093</td>
+<td align="left">3.95 [-3.01, 10.85]</td>
+<td align="left">.124</td>
 </tr>
 <tr class="odd">
 <td align="left">Recall accuracy by location</td>
 <td align="left">Targets - immediate fillers</td>
 <td align="left">percentage points</td>
-<td align="left">8.69 [2.87, 14.67]</td>
+<td align="left">8.65 [2.60, 14.63]</td>
 <td align="left">.002</td>
 </tr>
 </tbody>
@@ -7690,27 +6905,32 @@ class="section level1 unnumbered unlisted">
 ##  [9] dplyr_1.2.1      brms_2.23.0      Rcpp_1.1.2       bayesplot_1.16.0
 ## 
 ## loaded via a namespace (and not attached):
-##  [1] tensorA_0.36.2.1     bridgesampling_1.2-1 sass_0.4.10         
-##  [4] generics_0.1.4       stringi_1.8.9        lattice_0.23-1      
-##  [7] hms_1.1.4            digest_0.6.39        magrittr_2.0.5      
-## [10] estimability_2.0.0   evaluate_1.0.5       grid_4.6.1          
-## [13] RColorBrewer_1.1-3   mvtnorm_1.4-2        fastmap_1.2.0       
-## [16] jsonlite_2.0.0       Matrix_1.7-6         backports_1.5.1     
-## [19] Brobdingnag_1.3-1    scales_1.4.0         jquerylib_0.1.4     
-## [22] abind_1.4-8          cli_3.6.6            crayon_1.5.3        
-## [25] rlang_1.3.0          bit64_4.8.6          withr_3.0.3         
-## [28] cachem_1.1.0         yaml_2.3.12          otel_0.2.0          
-## [31] tools_4.6.1          parallel_4.6.1       tzdb_0.5.0          
-## [34] rstantools_2.7.1     checkmate_2.3.4      coda_0.19-4.1       
-## [37] vctrs_0.7.3          posterior_1.7.0      R6_2.6.1            
-## [40] emmeans_2.0.4        matrixStats_1.5.0    lifecycle_1.0.5     
-## [43] bit_4.6.0            vroom_1.7.1          pkgconfig_2.0.3     
-## [46] RcppParallel_6.2.1   pillar_1.11.1        bslib_0.12.0        
-## [49] gtable_0.3.6         loo_2.10.1           glue_1.8.1          
-## [52] xfun_0.62            tidyselect_1.2.1     xtable_1.8-8        
-## [55] farver_2.1.2         htmltools_0.5.9      nlme_3.1-171        
-## [58] labeling_0.4.3       rmarkdown_2.32       compiler_4.6.1      
-## [61] S7_0.2.2             distributional_0.9.0</code></pre>
+##  [1] gtable_0.3.6         tensorA_0.36.2.1     QuickJSR_1.11.0     
+##  [4] xfun_0.62            bslib_0.12.0         processx_3.9.0      
+##  [7] inline_0.3.21        lattice_0.23-1       tzdb_0.5.0          
+## [10] ps_1.9.3             vctrs_0.7.3          tools_4.6.1         
+## [13] generics_0.1.4       curl_8.1.0           stats4_4.6.1        
+## [16] parallel_4.6.1       cmdstanr_0.9.0       pkgconfig_2.0.3     
+## [19] Matrix_1.7-6         checkmate_2.3.4      RColorBrewer_1.1-3  
+## [22] S7_0.2.2             distributional_0.9.0 RcppParallel_6.2.1  
+## [25] lifecycle_1.0.5      compiler_4.6.1       farver_2.1.2        
+## [28] Brobdingnag_1.3-1    codetools_0.2-20     htmltools_0.5.9     
+## [31] sass_0.4.10          yaml_2.3.12          pillar_1.11.1       
+## [34] crayon_1.5.3         jquerylib_0.1.4      cachem_1.1.0        
+## [37] StanHeaders_2.39.1   bridgesampling_1.2-1 abind_1.4-8         
+## [40] nlme_3.1-171         rstan_2.32.7         posterior_1.7.0     
+## [43] tidyselect_1.2.1     digest_0.6.39        mvtnorm_1.4-2       
+## [46] stringi_1.8.9        reshape2_1.4.5       labeling_0.4.3      
+## [49] fastmap_1.2.0        grid_4.6.1           cli_3.6.6           
+## [52] magrittr_2.0.5       loo_2.10.1           pkgbuild_1.4.8      
+## [55] withr_3.0.3          scales_1.4.0         backports_1.5.1     
+## [58] bit64_4.8.6          estimability_2.0.0   rmarkdown_2.32      
+## [61] matrixStats_1.5.0    emmeans_2.0.4        bit_4.6.0           
+## [64] otel_0.2.0           gridExtra_2.3.1      hms_1.1.4           
+## [67] coda_0.19-4.1        evaluate_1.0.5       V8_8.2.0            
+## [70] rstantools_2.7.1     rlang_1.3.0          xtable_1.8-8        
+## [73] glue_1.8.1           vroom_1.7.1          jsonlite_2.0.0      
+## [76] plyr_1.8.9           R6_2.6.1</code></pre>
 </div>
 
 
